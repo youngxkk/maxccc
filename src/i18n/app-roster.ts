@@ -12,24 +12,24 @@ const icons = {
 
 export const appRoster = {
   "zh-CN": `<ul class="app-logos">${[
-    item("/staryi-go/", icons.go, "星弈围棋"),
     item("/nexpaste/", icons.paste, "NexPaste"),
     item("/invsi/", icons.invsi, "invsi"),
     item("/pixie-wallpaper/", icons.pixie, "精灵壁纸"),
+    item("/staryi-go/", icons.go, "星弈围棋"),
     item("/pineapple-english/", icons.pine, "菠萝英语")
   ].join("")}</ul>`,
   "zh-TW": `<ul class="app-logos">${[
-    item("/staryi-go/", icons.go, "星弈圍棋"),
     item("/nexpaste/", icons.paste, "NexPaste"),
     item("/invsi/", icons.invsi, "invsi"),
     item("/pixie-wallpaper/", icons.pixie, "精靈桌布"),
+    item("/staryi-go/", icons.go, "星弈圍棋"),
     item("/pineapple-english/", icons.pine, "鳳梨英語")
   ].join("")}</ul>`,
   en: `<ul class="app-logos">${[
-    item("/staryi-go/", icons.go, "StarYi Go"),
     item("/nexpaste/", icons.paste, "NexPaste"),
     item("/invsi/", icons.invsi, "invsi"),
     item("/pixie-wallpaper/", icons.pixie, "Pixie Wallpaper"),
+    item("/staryi-go/", icons.go, "StarYi Go"),
     item("/pineapple-english/", icons.pine, "Pineapple English")
   ].join("")}</ul>`
 } as const;

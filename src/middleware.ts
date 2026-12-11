@@ -89,6 +89,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
       return;
     }
     if (node.nodeName === '#text') {
+      // Logo labels are brand names. Phrase matching would swap them for long product subtitles.
+      let parent = node.parentNode;
+      while (parent) {
+        const className = parent.attrs?.find((attr: any) => attr.name === 'class')?.value ?? '';
+        if (className.split(/\s+/).includes('app-logos')) return;
+        parent = parent.parentNode;
+      }
       const original = node.value.trim();
       const translated = translate(original);
       if (translated !== original) node.value = node.value.replace(original, translated);

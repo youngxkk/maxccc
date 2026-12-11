@@ -318,7 +318,7 @@ const englishOnly = !isHandwritten(lang);
 
   .app-logos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin: 0 0 16px;
     padding: 0;
@@ -337,6 +337,8 @@ const englishOnly = !isHandwritten(lang);
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    height: 100%;
     padding: 8px 12px 8px 8px;
     border: 1px solid var(--border-color);
     border-radius: 16px;
@@ -344,13 +346,19 @@ const englishOnly = !isHandwritten(lang);
     color: var(--text-primary);
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
     text-decoration: none;
+  }
+
+  .note-doc .app-logos span {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .note-doc .app-logos a:hover { border-color: var(--link-blue); }
 
   .app-logos img {
+    flex: none;
     width: 36px;
     height: 36px;
     border-radius: 22%;
@@ -421,6 +429,15 @@ const englishOnly = !isHandwritten(lang);
 
   @media (max-width: 640px) {
     .note-page { padding-top: 88px; }
+    .note-doc .app-logos a {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
     .note-jumps,
     .tier-grid,
     .tier-stack .tier { grid-template-columns: 1fr; }
