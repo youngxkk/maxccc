@@ -1,0 +1,17 @@
+---
+import NoteLayout from "../layouts/NoteLayout.astro";
+import { creatorHtml, programSharedContent } from "../i18n/program-content";
+
+const title = {
+  "zh-CN": programSharedContent["zh-CN"].creator_page_title,
+  "zh-TW": programSharedContent["zh-TW"].creator_page_title,
+  en: programSharedContent.en.creator_page_title
+} as const;
+const description = {
+  "zh-CN": programSharedContent["zh-CN"].creator_page_desc,
+  "zh-TW": programSharedContent["zh-TW"].creator_page_desc,
+  en: programSharedContent.en.creator_page_desc
+} as const;
+---
+
+<NoteLayout title={title} description={description} html={creatorHtml} canonical="https://maxc.cc/creators" />

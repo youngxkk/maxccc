@@ -1,0 +1,381 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MainFooter from "../components/MainFooter.astro";
+import MainNav from "../components/MainNav.astro";
+import { supportHtml, supportSharedContent } from "../i18n/support-content";
+import { englishLegalNote, isHandwritten, languageFor } from "../i18n/site";
+import { pick } from "../i18n/translate";
+
+const lang = languageFor(Astro.url.pathname);
+const article = isHandwritten(lang) ? supportHtml[lang] : supportHtml.en;
+const title = pick(lang, {
+  "zh-CN": supportSharedContent["zh-CN"].support_page_title,
+  "zh-TW": supportSharedContent["zh-TW"].support_page_title,
+  en: supportSharedContent.en.support_page_title
+});
+const description = pick(lang, {
+  "zh-CN": supportSharedContent["zh-CN"].support_page_desc,
+  "zh-TW": supportSharedContent["zh-TW"].support_page_desc,
+  en: supportSharedContent.en.support_page_desc
+});
+const backLabel = pick(lang, { "zh-CN": "返回首页", "zh-TW": "返回首頁", en: "Back to home" });
+// Other languages read the English article. Marking it keeps the extractor from
+// treating each sentence as a new string that every locale must translate.
+const englishOnly = !isHandwritten(lang);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://maxc.cc/support"
+  includeHomeStyles={true}
+  includeHomeScript={true}
+>
+  <div class="mouse-glow"></div>
+  <MainNav showSectionLinks={false} />
+  <main class="support-page">
+    <a href="/" class="support-back" data-i18n="legal_back_home">{backLabel}</a>
+    {englishOnly && <p class="support-note">{englishLegalNote}</p>}
+    <article class="support-doc" lang={englishOnly ? "en" : undefined} data-i18n="support_html" set:html={article} />
+  </main>
+  <MainFooter />
+</BaseLayout>
+
+<style is:global>
+  .support-page {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 108px 24px 80px;
+  }
+
+  .support-back {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--link-blue);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .support-back:hover {
+    text-decoration: underline;
+  }
+
+  .support-note {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .support-kicker {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .support-doc h1 {
+    margin: 0 0 14px;
+    color: var(--text-primary);
+    font-size: clamp(40px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .support-lede {
+    max-width: 40em;
+    margin: 0 0 28px;
+    color: var(--text-secondary);
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .support-mail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 22px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .support-mail:hover {
+    border-color: color-mix(in srgb, var(--link-blue) 55%, var(--border-color));
+  }
+
+  .support-mail-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .support-mail strong {
+    color: var(--link-blue);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .support-mail-note {
+    max-width: 46em;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .support-jumps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+
+  .support-jump-label {
+    margin: 4px 0 10px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .support-jumps a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .support-jumps a span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .support-warn {
+    margin: 0 0 8px;
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, #c9842a 50%, var(--border-color));
+    border-radius: 16px;
+    background: color-mix(in srgb, #c9842a 12%, var(--card-bg));
+  }
+
+  .support-warn strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font-size: 16px;
+  }
+
+  .support-warn p {
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .support-jumps a:hover {
+    background: var(--card-bg-hover);
+  }
+
+  .support-doc section {
+    scroll-margin-top: 72px;
+  }
+
+  .support-doc h2 {
+    margin: 40px 0 12px;
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .support-doc p,
+  .support-doc li {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .support-doc p {
+    margin: 0 0 14px;
+  }
+
+  .support-doc :is(p, li) a {
+    color: var(--link-blue);
+    overflow-wrap: anywhere;
+  }
+
+  .support-doc ol {
+    margin: 4px 0 16px;
+    padding: 0;
+    list-style: none;
+    counter-reset: support-step;
+  }
+
+  .support-doc ol li {
+    position: relative;
+    display: block;
+    margin: 0 0 14px;
+    padding-left: 40px;
+  }
+
+  .support-doc ol li::before {
+    content: counter(support-step);
+    counter-increment: support-step;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .app-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .support-doc .app-logos a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px 8px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .support-doc .app-logos a:hover { border-color: var(--link-blue); }
+
+  .app-logos img {
+    width: 36px;
+    height: 36px;
+    border-radius: 22%;
+    object-fit: cover;
+  }
+
+  .support-faq {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .support-faq details {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .support-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .support-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .support-faq summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.55;
+    transform: rotate(45deg);
+  }
+
+  .support-faq details[open] summary::after {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+
+  .support-faq details p {
+    margin: 0;
+    padding: 0 28px 16px 0;
+  }
+
+  .support-again {
+    margin-top: 36px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--card-bg);
+  }
+
+  .support-again h2 {
+    margin-top: 0;
+  }
+
+  .support-again p:last-child {
+    margin-bottom: 0;
+  }
+
+  .support-legal {
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .support-mail:focus-visible,
+  .support-jumps a:focus-visible,
+  .support-faq summary:focus-visible,
+  .support-doc a:focus-visible,
+  .support-back:focus-visible {
+    outline: 2px solid var(--link-blue);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .support-page {
+      padding-top: 88px;
+    }
+
+    .support-jumps {
+      grid-template-columns: 1fr;
+    }
+
+    .support-lede {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import NoteLayout from "../layouts/NoteLayout.astro";
+import { programSharedContent, rewardHtml } from "../i18n/program-content";
+
+const title = {
+  "zh-CN": programSharedContent["zh-CN"].reward_page_title,
+  "zh-TW": programSharedContent["zh-TW"].reward_page_title,
+  en: programSharedContent.en.reward_page_title
+} as const;
+const description = {
+  "zh-CN": programSharedContent["zh-CN"].reward_page_desc,
+  "zh-TW": programSharedContent["zh-TW"].reward_page_desc,
+  en: programSharedContent.en.reward_page_desc
+} as const;
+---
+
+<NoteLayout title={title} description={description} html={rewardHtml} canonical="https://maxc.cc/free-membership" />

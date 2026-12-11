@@ -1,6 +1,8 @@
 import { withLocales } from "./translate";
 import { invsiContent } from "./invsi-content";
 import { legalSharedContent } from "./legal-content";
+import { programSharedContent } from "./program-content";
+import { supportSharedContent } from "./support-content";
 import { nexpasteContent } from "./nexpaste-content";
 import { productPagesContent } from "./product-pages";
 
@@ -81,6 +83,8 @@ export const sharedDictionary = withLocales({
     tool_tag_wordcount: "字数统计",
     tool_tag_text: "文本转换",
     tool_tag_bmi: "健康计算",
+    ...programSharedContent["zh-CN"],
+    ...supportSharedContent["zh-CN"],
     ...legalSharedContent["zh-CN"],
     ...nexpasteContent["zh-CN"],
     ...productPagesContent["zh-CN"],
@@ -162,6 +166,8 @@ export const sharedDictionary = withLocales({
     tool_tag_wordcount: "字數統計",
     tool_tag_text: "文本轉換",
     tool_tag_bmi: "健康計算",
+    ...programSharedContent["zh-TW"],
+    ...supportSharedContent["zh-TW"],
     ...legalSharedContent["zh-TW"],
     ...nexpasteContent["zh-TW"],
     ...productPagesContent["zh-TW"],
@@ -243,6 +249,8 @@ export const sharedDictionary = withLocales({
     tool_tag_wordcount: "Words",
     tool_tag_text: "Text",
     tool_tag_bmi: "BMI",
+    ...programSharedContent.en,
+    ...supportSharedContent.en,
     ...legalSharedContent.en,
     ...nexpasteContent.en,
     ...productPagesContent.en,

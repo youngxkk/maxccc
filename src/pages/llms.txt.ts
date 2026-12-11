@@ -27,6 +27,9 @@ ${locales.filter(locale => locale.lang !== 'en').map(({ lang, label, prefix }) =
 }).join('\n\n')}
 
 ## Site information
+- [Support](https://maxc.cc/support/): Restore purchases, refunds, subscriptions, sync and permissions for every invisilab app.
+- [Creator program](https://maxc.cc/creators/): Free membership for a public review of any invisilab app.
+- [Free membership](https://maxc.cc/free-membership/): Share a real post about any invisilab app, then email invisilab@gmail.com.
 - [Privacy policy](https://maxc.cc/privacy-policy/)
 - [Terms of use](https://maxc.cc/terms-of-use/)
 - [Sitemap with language alternates](https://maxc.cc/sitemap.xml)
