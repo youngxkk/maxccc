@@ -6,7 +6,7 @@ import { pick } from '../i18n/translate';
 const lang = languageFor(Astro.url.pathname);
 const current = basePath(Astro.url.pathname);
 const label = pick(lang, { 'zh-CN': '应用', 'zh-TW': '應用', en: 'Apps' });
-const others = apps.filter(app => !app.hidden && current !== `/${app.slug}/`);
+const others = apps.filter(app => !app.hidden && !app.external && current !== `/${app.slug}/`);
 ---
 
 <details class="app-switcher">

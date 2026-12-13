@@ -218,6 +218,8 @@ for (const row of visualRows.trim().split('\n')) {
 const additional: [string, string, string, string][] = [
   ['invisilab 为 Mac、iPhone 和 iPad 打造无广告应用：星弈围棋、NexPaste 剪贴板、Transnap 翻译、invsi 私密空间、精灵壁纸、菠萝英语和 Are You OK。', 'invisilab 為 Mac、iPhone 和 iPad 打造無廣告 App：星弈圍棋、NexPaste 剪貼簿、Transnap 翻譯、invsi 私密空間、精靈壁紙、鳳梨英語和 Are You OK。', 'invisilab makes ad-free apps for Mac, iPhone and iPad: StarYi Go, NexPaste clipboard manager, Transnap translator, invsi private vault, Pixie Wallpaper, Pineapple English and Are You OK.', ''],
   ['更多应用', '更多 App', 'More apps', ''],
+  ['了解 NexLaunch', '了解 NexLaunch', 'About NexLaunch', ''],
+  ['NexLaunch 图标', 'NexLaunch 圖示', 'NexLaunch icon', ''],
   ['Change Language', '切換語言', 'Change language', '切换语言'],
   ['Classic Minesweeper', '經典踩地雷', 'Classic Minesweeper', '经典扫雷'],
   ['Childhood memories, retro revival', '重溫童年回憶的經典踩地雷遊戲。', 'Rediscover a classic Minesweeper experience.', '重温童年回忆的经典扫雷游戏。'],

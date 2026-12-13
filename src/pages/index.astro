@@ -32,7 +32,8 @@ import { showToolsSection, tools } from "../data/tools";
       {
         apps.filter((app) => !app.hidden).map((app) => (
           <div class="card fade-up-entry">
-            <a href={`/${app.slug}`} class="card-link-overlay" aria-label={`了解 ${app.name}`}></a>
+            {app.openSource && <span class="open-source-badge" data-i18n="open_source">开源</span>}
+            <a href={app.external ? app.href : `/${app.slug}`} class="card-link-overlay" aria-label={`了解 ${app.name}`} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}></a>
             <div class="app-icon">
               <img src={app.image} alt={app.imageAlt} />
             </div>
@@ -44,7 +45,7 @@ import { showToolsSection, tools } from "../data/tools";
               )
             }
             <div class="card-desc" data-i18n={app.descriptionKey}>{sharedDictionary["zh-CN"][app.descriptionKey as keyof typeof sharedDictionary["zh-CN"]]}</div>
-            <a href={app.href} target="_blank" rel="noopener noreferrer" class="card-btn" data-i18n="app_store">App Store</a>
+            <a href={app.href} target="_blank" rel="noopener noreferrer" class="card-btn" data-i18n={app.buttonKey ?? "app_store"}>{app.buttonKey ? sharedDictionary["zh-CN"][app.buttonKey] : "App Store"}</a>
           </div>
         ))
       }

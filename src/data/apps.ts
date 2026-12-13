@@ -8,6 +8,10 @@ export type AppEntry = {
   descriptionKey: string;
   // Hidden apps keep their detail page but are left off the home grid
   hidden?: boolean;
+  // Open-source projects link the card straight to the repo, with no on-site page
+  external?: boolean;
+  buttonKey?: "github";
+  openSource?: boolean;
 };
 
 export const apps: AppEntry[] = [
@@ -69,7 +73,8 @@ export const apps: AppEntry[] = [
     href: "https://apps.apple.com/app/id6762361410",
     image: "/images/transnap-icon.png",
     imageAlt: "Transnap App Icon",
-    descriptionKey: "transnap_desc"
+    descriptionKey: "transnap_desc",
+    openSource: true
   },
   {
     name: "草莓日记",
@@ -80,5 +85,16 @@ export const apps: AppEntry[] = [
     titleKey: "app6_title",
     descriptionKey: "app6_desc",
     hidden: true
+  },
+  {
+    name: "NexLaunch",
+    slug: "nexlaunch",
+    href: "https://github.com/youngxkk/NexLaunch",
+    image: "/images/nexlaunch-icon.png",
+    imageAlt: "NexLaunch 图标",
+    descriptionKey: "nexlaunch_desc",
+    external: true,
+    buttonKey: "github",
+    openSource: true
   }
 ];

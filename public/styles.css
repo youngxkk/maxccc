@@ -623,6 +623,22 @@ a {
     z-index: 1;
 }
 
+.open-source-badge {
+    position: absolute;
+    top: 16px;
+    inset-inline-end: 16px;
+    z-index: 2;
+    pointer-events: none;
+    padding: 4px 10px;
+    border-radius: 980px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--link-blue);
+    background: color-mix(in srgb, var(--link-blue) 16%, transparent);
+}
+
 
 .card:hover .card-btn {
     background: #0071e3;
