@@ -1,0 +1,29 @@
+{
+  "name": "Last Signal · 最后的信号",
+  "short_name": "Last Signal",
+  "description": "在 06:00 前集齐 6 块电池，返回中央信号塔等待救援。",
+  "id": "/games/last-signal/",
+  "start_url": "/games/last-signal/",
+  "scope": "/games/last-signal/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d13",
+  "theme_color": "#070d13",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
