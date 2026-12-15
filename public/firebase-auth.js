@@ -1,5 +1,4 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-analytics.js";
 import {
     GoogleAuthProvider,
     browserLocalPersistence,
@@ -16,8 +15,7 @@ const firebaseConfig = {
     projectId: "nextools-all",
     storageBucket: "nextools-all.firebasestorage.app",
     messagingSenderId: "999558376653",
-    appId: "1:999558376653:web:f3512621305bd067fa8d84",
-    measurementId: "G-P81R3QH28X"
+    appId: "1:999558376653:web:f3512621305bd067fa8d84"
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
@@ -26,12 +24,6 @@ const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 
 void setPersistence(auth, browserLocalPersistence).catch(() => {});
-
-void isAnalyticsSupported().then((supported) => {
-    if (supported) {
-        getAnalytics(app);
-    }
-}).catch(() => {});
 
 const i18n = window.invisilabI18n || {};
 const LABELS = i18n.auth || {};

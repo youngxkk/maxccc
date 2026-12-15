@@ -49,8 +49,10 @@ const graph = [
 ];
 const serialize = serializeSchema;
 const locale = localeOf(lang);
-// Pages link to each language by URL, so the browser only needs this page's copy and the English fallback.
-const forPage = (dictionary: Record<string, unknown>) => Object.fromEntries([...new Set([lang, 'en'])].map(code => [code, dictionary[code]]));
+// Localized routes are translated by middleware at build time. Keep the
+// locale key for cached clients, without embedding the full translation table.
+const browserCopy = languages.length ? { [lang]: {} } : sharedDictionary;
+const authCopy = includeFirebaseAuth ? { [lang]: authDictionary[lang], en: authDictionary.en } : {};
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={"dir" in locale ? locale.dir : undefined} data-locale-page={languages.length ? "true" : undefined}>
@@ -88,14 +90,23 @@ const forPage = (dictionary: Record<string, unknown>) => Object.fromEntries([...
     <script
       is:inline
       set:html={`window.invisilabI18n = {
-        shared: ${serialize(forPage(sharedDictionary))},
-        auth: ${serialize(forPage(authDictionary))},
+        shared: ${serialize(browserCopy)},
+        auth: ${serialize(authCopy)},
         prefixes: ${serialize(Object.fromEntries(locales.map(({ lang, prefix }) => [lang, prefix])))},
+        preference(key, value) {
+          try {
+            if (value === undefined) return localStorage.getItem(key);
+            localStorage.setItem(key, value);
+          } catch {
+            // Storage may be disabled. The current page can still change theme.
+            return null;
+          }
+        },
         normalizeLang(lang) {
           if (!lang) return "en";
           if (lang === "zh" || lang === "zh-CN" || lang === "zh-SG" || lang === "zh-Hans") lang = "zh-CN";
           if (lang === "zh-TW" || lang === "zh-HK" || lang === "tw" || lang === "zh-MO" || lang === "zh-Hant") lang = "zh-TW";
-          const codes = Object.keys(window.invisilabI18n.shared);
+          const codes = Object.keys(window.invisilabI18n.prefixes);
           const code = codes.find(code => code.toLowerCase() === lang.toLowerCase()) || codes.find(code => code.split("-")[0] === lang.split("-")[0].toLowerCase() && !code.startsWith("zh"));
           return code || "en";
         },
@@ -105,13 +116,13 @@ const forPage = (dictionary: Record<string, unknown>) => Object.fromEntries([...
           return prefix + "/" + clean + (clean ? "/" : "");
         },
         getLang() {
-          return this.normalizeLang(document.documentElement.dataset.localePage ? document.documentElement.lang : localStorage.getItem("lang") || document.documentElement.lang || navigator.language);
+          return this.normalizeLang(document.documentElement.dataset.localePage ? document.documentElement.lang : this.preference("lang") || document.documentElement.lang || navigator.language);
         }
       };`}
     />
     <slot name="head" />
     <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
+      const savedTheme = window.invisilabI18n.preference('theme');
       if (savedTheme === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
       }

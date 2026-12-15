@@ -1,5 +1,6 @@
 ---
 import MainNav from "../components/MainNav.astro";
+import "../styles/tools.css";
 import ToolFooter from "../components/ToolFooter.astro";
 import BaseLayout from "./BaseLayout.astro";
 
@@ -29,27 +30,11 @@ const {
   description={description}
   canonical={canonical}
   lang={lang}
-  includeFirebaseAuth={true}
 >
   <Fragment slot="head">
     <link rel="icon" href={`data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${icon}</text></svg>`} />
     <script is:inline src="/tool-shell.js"></script>
-    <script is:inline src="https://cdn.tailwindcss.com"></script>
-    <script is:inline>
-      tailwind.config = {
-        darkMode: ['selector', '[data-theme="dark"]'],
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Outfit', 'Inter', 'sans-serif'],
-            },
-          }
-        }
-      };
-    </script>
     <style is:inline>
-      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-
       :root {
         --tool-bg: #f8fafc;
         --tool-text: #0f172a;

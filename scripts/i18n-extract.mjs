@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 // src/i18n/translations/source.json as { id: English }, then reports what each language is missing.
 // Translations live in src/i18n/translations/<lang>/*.json under the same ids.
 // Run after `npm run build`. Translated locales pivot from English, so English is the only source.
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error' });
 const { sharedDictionary, authDictionary, toolDictionaries } = await server.ssrLoadModule('/src/i18n/dictionaries.ts');
 const { pixieContent } = await server.ssrLoadModule('/src/i18n/pixie-content.ts');
 const { pineappleContent } = await server.ssrLoadModule('/src/i18n/pineapple-content.ts');
@@ -43,7 +43,7 @@ add(englishLegalNote);
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 // English is served without a prefix; skip the other locales' folders.
 const localeDirs = new RegExp(`^(${locales.filter(locale => locale.prefix).map(locale => locale.prefix.slice(1)).join('|')})/`);
-for (const file of readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html') && !localeDirs.test(file))) {
+for (const file of readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html') && !file.startsWith('games/') && !localeDirs.test(file))) {
   const root = parse(readFileSync(`dist/${file}`, 'utf8'));
   (function visit(node, keyed) {
     if (node.tagName === 'style') return;
@@ -70,7 +70,10 @@ for (const { lang } of translatedLocales) {
   const dir = `src/i18n/translations/${lang}`;
   const table = Object.assign({}, ...(existsSync(dir) ? readdirSync(dir).filter(file => file.endsWith('.json')).map(file => JSON.parse(readFileSync(`${dir}/${file}`, 'utf8'))) : []));
   const missing = Object.keys(source).filter(id => !table[id]);
-  if (checkOnly && missing.length) process.exitCode = 1;
+  if (checkOnly && missing.length) {
+    process.exitCode = 1;
+    if (process.argv.includes('--verbose')) console.log(missing.map(id => source[id]));
+  }
   const stale = Object.keys(table).filter(id => !source[id]);
   console.log(`${lang}: ${strings.size - missing.length}/${strings.size}${missing.length ? `, missing ${missing.length}` : ''}${stale.length ? `, ${stale.length} unused` : ''}`);
   if (!checkOnly && process.argv.includes('--missing') && missing.length) writeFileSync(`${dir}.missing.json`, `${JSON.stringify(Object.fromEntries(missing.map(id => [id, source[id]])), null, 1)}\n`);

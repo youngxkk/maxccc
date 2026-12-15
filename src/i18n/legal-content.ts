@@ -113,7 +113,6 @@ export const legalSharedContent = {
 <h2>3. 网站 maxc.cc</h2>
 <ul>
 <li><strong>登录（可选）：</strong>如果你在网站上使用 Google 登录，我们会通过 Firebase Authentication 获得你的账号标识、显示名称、邮箱和头像，用于显示登录状态。</li>
-<li><strong>访问统计：</strong>网站使用 Firebase Analytics（Google Analytics for Firebase）统计页面访问和使用情况，以便改进网站。</li>
 <li><strong>本地存储：</strong>网站使用浏览器的本地存储记住语言、主题和登录状态。</li>
 <li><strong>在线工具：</strong>网站上的在线工具在你的浏览器本地处理文件，不会上传到我们的服务器。</li>
 </ul>
@@ -122,7 +121,7 @@ export const legalSharedContent = {
 <h2>5. 我们使用的第三方服务</h2>
 <ul>
 <li><strong>Apple：</strong>App Store 购买、iCloud / CloudKit 同步、系统翻译、面容 ID / 触控 ID、屏幕使用时间等系统能力（各 App）；</li>
-<li><strong>Google Firebase：</strong>登录与访问统计（仅网站）；</li>
+<li><strong>Google Firebase：</strong>登录（仅网站）；</li>
 <li><strong>Cloudflare、Resend：</strong>服务器与邮件发送（仅 Are You OK）；</li>
 <li><strong>第三方图片 CDN：</strong>壁纸图片加载（仅精灵壁纸）。</li>
 </ul>
@@ -280,7 +279,6 @@ export const legalSharedContent = {
 <h2>3. 網站 maxc.cc</h2>
 <ul>
 <li><strong>登入（可選）：</strong>如果你在網站上使用 Google 登入，我們會透過 Firebase Authentication 取得你的帳號識別碼、顯示名稱、電子郵件和大頭貼，用於顯示登入狀態。</li>
-<li><strong>瀏覽統計：</strong>網站使用 Firebase Analytics（Google Analytics for Firebase）統計頁面瀏覽和使用情況，以便改進網站。</li>
 <li><strong>本機儲存：</strong>網站使用瀏覽器的本機儲存記住語言、主題和登入狀態。</li>
 <li><strong>線上工具：</strong>網站上的線上工具在你的瀏覽器本機處理檔案，不會上傳到我們的伺服器。</li>
 </ul>
@@ -289,7 +287,7 @@ export const legalSharedContent = {
 <h2>5. 我們使用的第三方服務</h2>
 <ul>
 <li><strong>Apple：</strong>App Store 購買、iCloud / CloudKit 同步、系統翻譯、Face ID / Touch ID、螢幕使用時間等系統能力（各 App）；</li>
-<li><strong>Google Firebase：</strong>登入與瀏覽統計（僅網站）；</li>
+<li><strong>Google Firebase：</strong>登入（僅網站）；</li>
 <li><strong>Cloudflare、Resend：</strong>伺服器與郵件寄送（僅 Are You OK）；</li>
 <li><strong>第三方圖片 CDN：</strong>桌布圖片載入（僅精靈壁紙）。</li>
 </ul>
@@ -447,7 +445,6 @@ export const legalSharedContent = {
 <h2>3. The maxc.cc website</h2>
 <ul>
 <li><strong>Sign-in (optional):</strong> If you sign in with Google on the website, we receive your account identifier, display name, email address, and profile picture through Firebase Authentication to show your signed-in state.</li>
-<li><strong>Analytics:</strong> The website uses Firebase Analytics (Google Analytics for Firebase) to measure page visits and usage so we can improve it.</li>
 <li><strong>Local storage:</strong> The website uses your browser’s local storage to remember language, theme, and sign-in state.</li>
 <li><strong>Online tools:</strong> Online tools on the website process files locally in your browser and do not upload them to our servers.</li>
 </ul>
@@ -456,7 +453,7 @@ export const legalSharedContent = {
 <h2>5. Third-party services we use</h2>
 <ul>
 <li><strong>Apple:</strong> App Store purchases, iCloud / CloudKit sync, system translation, Face ID / Touch ID, Screen Time, and other system capabilities (all apps);</li>
-<li><strong>Google Firebase:</strong> sign-in and analytics (website only);</li>
+<li><strong>Google Firebase:</strong> sign-in (website only);</li>
 <li><strong>Cloudflare and Resend:</strong> server and email delivery (Are You OK only);</li>
 <li><strong>Third-party image CDNs:</strong> wallpaper loading (Pixie Wallpaper only).</li>
 </ul>

@@ -10,8 +10,8 @@ export const sharedDictionary = withLocales({
   "zh-CN": {
     nav_apps: "APP",
     nav_tools: "实用工具",
-    hero_title: "做点有意思的。",
-    hero_desc: "干净、原生、不追踪你。",
+    hero_title: "做点好玩的",
+    hero_desc: "始终纯粹，永远简洁，永无广告，永不追踪，保护隐私。",
     principles_title: "三条做法，写进每一款 App。",
     principles_lead: "在顶尖互联网公司做了十多年体验设计。现在独立开发，做的全是这样的 App。",
     principle_1_title: "永远无广告",
@@ -106,8 +106,8 @@ export const sharedDictionary = withLocales({
   "zh-TW": {
     nav_apps: "APP",
     nav_tools: "實用工具",
-    hero_title: "做點有意思的。",
-    hero_desc: "乾淨、原生、不追蹤你。",
+    hero_title: "做點好玩的",
+    hero_desc: "始終純粹，永遠簡潔，永無廣告，永不追蹤，保護隱私。",
     principles_title: "三條做法，寫進每一款 App。",
     principles_lead: "在頂尖網路公司做了十多年體驗設計。現在獨立開發，做的全是這樣的 App。",
     principle_1_title: "永遠無廣告",

@@ -331,14 +331,16 @@ import MainFooter from "../components/MainFooter.astro";
 
   <script is:inline>
     const initializeDashboard = () => {
-      if (typeof auth === 'undefined') {
-        setTimeout(initializeDashboard, 100);
+      // A failed auth module must not leave the page polling indefinitely.
+      const goHome = () => window.location.replace(window.invisilabI18n?.pathFor("/") || "/");
+      if (!window.auth) {
+        goHome();
         return;
       }
 
       auth.onAuthStateChanged(user => {
         if (!user) {
-          window.location.href = window.invisilabI18n?.pathFor("/") || "/";
+          goHome();
           return;
         }
 
@@ -351,7 +353,11 @@ import MainFooter from "../components/MainFooter.astro";
         if (userEmail) userEmail.textContent = user.email;
         if (userAvatar) {
           if (user.photoURL) {
-            userAvatar.innerHTML = `<img src="${user.photoURL}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />`;
+            const image = new Image();
+            image.alt = '';
+            image.src = user.photoURL;
+            image.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover';
+            userAvatar.replaceChildren(image);
             userAvatar.style.background = 'transparent';
           } else {
             userAvatar.textContent = (user.displayName || user.email || 'U').charAt(0).toUpperCase();
@@ -363,13 +369,13 @@ import MainFooter from "../components/MainFooter.astro";
         const content = document.getElementById('dashboard-content');
         if (loader) loader.style.display = 'none';
         if (content) content.style.display = 'block';
-      });
+      }, goHome);
 
       // Handle logout
       document.getElementById('dashboard-logout')?.addEventListener('click', async () => {
         if (typeof signOut !== 'undefined' && typeof auth !== 'undefined') {
           await signOut(auth);
-          window.location.href = window.invisilabI18n?.pathFor("/") || "/";
+          goHome();
         }
       });
     };

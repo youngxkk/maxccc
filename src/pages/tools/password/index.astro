@@ -104,24 +104,13 @@ const toolPayload = JSON.stringify(toolDictionaries.password).replace(/</g, "\\u
       }
 
       function buildPassword() {
-        const chars = {
-          lower: "abcdefghijklmnopqrstuvwxyz",
-          upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-          num: "0123456789",
-          sym: "!@#$%^&*()_+-=[]{}|;:,.<>?"
-        };
-
-        let pool = chars.lower;
-        if (elements.uppercaseInput.checked) pool += chars.upper;
-        if (elements.numbersInput.checked) pool += chars.num;
-        if (elements.symbolsInput.checked) pool += chars.sym;
-
-        let result = "";
         const length = Number(elements.lengthInput.value);
-        for (let i = 0; i < length; i += 1) {
-          result += pool.charAt(Math.floor(Math.random() * pool.length));
-        }
-
+        const result = shell.generatePassword({
+          length,
+          uppercase: elements.uppercaseInput.checked,
+          numbers: elements.numbersInput.checked,
+          symbols: elements.symbolsInput.checked
+        });
         elements.lengthValue.textContent = String(length);
         elements.output.textContent = result;
       }

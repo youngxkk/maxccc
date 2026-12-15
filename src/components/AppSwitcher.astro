@@ -62,7 +62,4 @@ const others = apps.filter(app => !app.hidden && !app.external && current !== `/
       switcher.querySelector('summary')?.focus();
     }
   });
-  switcher?.addEventListener('toggle', () => {
-    if (switcher.open) document.querySelector('.lang-dropdown')?.classList.remove('show');
-  });
 </script>

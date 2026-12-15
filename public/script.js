@@ -1,31 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
     const i18n = window.invisilabI18n || {};
-    // Elegant Staggered Entry Animation
-    const observerOptions = {
-        threshold: 0.05,
-        rootMargin: '0px 0px -10px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Unobserve to keep it visible once loaded
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    // Keep content visible if scripting or observation isn't available.
+    if (!motion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.remove('entry-pending');
                 observer.unobserve(entry.target);
             }
+        }, { rootMargin: '0px 0px 60px 0px' });
+
+        document.querySelectorAll('.fade-up-entry').forEach((el, index) => {
+            el.style.transitionDelay = (index % 6) * 60 + 'ms';
+            el.classList.add('entry-pending');
+            observer.observe(el);
         });
-    }, observerOptions);
-
-    // Select all elements with the fade-up class
-    const animatedElements = document.querySelectorAll('.fade-up-entry');
-
-    animatedElements.forEach((el, index) => {
-        // Reset delay if the element is too far down to avoid massive cumulative delay
-        const delay = (index % 6) * 60;
-        el.style.transitionDelay = `${delay}ms`;
-        observer.observe(el);
-    });
-
+    }
 
     // --- Internationalization (i18n) ---
     const translations = i18n.shared || {};
@@ -33,46 +24,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyLanguage(lang) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
-                el.innerHTML = translations[lang][key];
-            }
+            const message = translations[lang]?.[key];
+            if (message) el.innerHTML = message;
         });
         document.documentElement.lang = lang;
-        localStorage.setItem('lang', lang);
+        i18n.preference('lang', lang);
     }
 
-    // Language Selector Interaction
-    const langBtn = document.querySelector('.lang-btn');
-    const langDropdown = document.querySelector('.lang-dropdown');
-    const langOptions = langDropdown.querySelectorAll('button');
-
-    langBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        langDropdown.classList.toggle('show');
-    });
-
-    langOptions.forEach(opt => {
-        opt.addEventListener('click', () => {
-            const lang = opt.getAttribute('data-lang');
-            applyLanguage(lang);
-            langDropdown.classList.remove('show');
+    if (!document.documentElement.dataset.localePage) {
+        applyLanguage(i18n.getLang());
+        document.querySelectorAll('.lang-dropdown button[data-lang]').forEach(button => {
+            button.addEventListener('click', () => applyLanguage(button.dataset.lang));
         });
-    });
-
-    document.addEventListener('click', () => {
-        langDropdown.classList.remove('show');
-    });
-
-    // Initialize Language
-    const savedLang = (i18n.normalizeLang || ((lang) => lang || 'en'))((document.documentElement.dataset.localePage ? document.documentElement.lang : localStorage.getItem('lang')) || document.documentElement.lang || navigator.language);
-    applyLanguage(savedLang);
+    }
 
     // Theme Logic (Persisted)
     const themeBtn = document.querySelector('.theme-toggle');
     const sunIcon = document.getElementById('theme-icon-sun');
     const moonIcon = document.getElementById('theme-icon-moon');
 
-    const savedTheme = localStorage.getItem('theme');
+    if (!themeBtn || !sunIcon || !moonIcon) return;
+    const savedTheme = i18n.preference('theme');
     let currentTheme = savedTheme || 'dark';
 
     function applyTheme(theme) {
@@ -92,51 +64,30 @@ document.addEventListener('DOMContentLoaded', () => {
     themeBtn.addEventListener('click', () => {
         currentTheme = currentTheme === 'light' ? 'dark' : 'light';
         applyTheme(currentTheme);
-        localStorage.setItem('theme', currentTheme);
+        i18n.preference('theme', currentTheme);
     });
 
-    // --- Mouse Follow & Card Spotlight Effect (Desktop Only) ---
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const glow = document.querySelector('.mouse-glow');
+    const cards = document.querySelectorAll('.card, .card-horizontal');
+    if ((!glow && !cards.length) || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-    if (!isTouchDevice) {
-        const mouseGlow = document.querySelector('.mouse-glow');
-        const cards = document.querySelectorAll('.card, .card-horizontal');
-
-        let mouseX = 0;
-        let mouseY = 0;
-        let glowX = 0;
-        let glowY = 0;
-
-        // Throttle / Smoothing for the background glow
-        const updateGlow = () => {
-            // Linear interpolation for smooth trailing effect
-            glowX += (mouseX - glowX) * 0.1;
-            glowY += (mouseY - glowY) * 0.1;
-
-            if (mouseGlow) {
-                mouseGlow.style.left = `${glowX}px`;
-                mouseGlow.style.top = `${glowY}px`;
-            }
-            requestAnimationFrame(updateGlow);
-        };
-        updateGlow();
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-
-            // For Card Spotlights: Update relative mouse position for each card
-            cards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
-            });
-        });
-    } else {
-        // Hide mouse-glow on touch devices
-        const mouseGlow = document.querySelector('.mouse-glow');
-        if (mouseGlow) mouseGlow.style.display = 'none';
+    let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;
+    function updateGlow() {
+        frame = 0;
+        if (!glow || motion.matches) return;
+        x += (targetX - x) * 0.1;
+        y += (targetY - y) * 0.1;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+        if (Math.hypot(targetX - x, targetY - y) > 0.5) frame = requestAnimationFrame(updateGlow);
     }
+    if (glow) window.addEventListener('mousemove', event => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        if (!frame && !motion.matches) frame = requestAnimationFrame(updateGlow);
+    });
+    cards.forEach(card => card.addEventListener('mousemove', event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (event.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (event.clientY - rect.top) + 'px');
+    }));
 });

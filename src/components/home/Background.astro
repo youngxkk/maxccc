@@ -1,0 +1,176 @@
+<div class="atmosphere" aria-hidden="true"><canvas></canvas></div>
+<div class="picker" dir="ltr" role="group" aria-label="Background">
+  <button type="button" class="prev" aria-label="上一种背景">←</button>
+  <button type="button" class="next" aria-label="下一种背景">→</button>
+</div>
+<style>
+  .atmosphere {position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:-1;mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent)}
+  canvas {display:block;width:100%;height:100%;mask-image:radial-gradient(ellipse 41% 36% at 18% 52%,#0004,black)}
+  .picker {position:absolute;right:0;bottom:32px;display:flex;gap:6px}
+  button {background:transparent;color:inherit;border:1px solid var(--nav-border);border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer;transition:.3s}
+  button:hover {color:var(--bg-color);background:var(--text-primary)}
+  @media(max-width:760px) {
+    .picker {bottom:18px}
+    button {width:38px;height:38px}
+    canvas {mask-image:linear-gradient(#0003,black 45%)}
+    :global(.studio .opening:has(.picker)) {display:flex;padding-block:110px}
+  }
+  @media(max-width:310px) {.picker {bottom:74px}}
+</style>
+<script>
+  const canvas=document.querySelector<HTMLCanvasElement>('.atmosphere canvas');
+  const context=canvas?.getContext('2d');
+  if(canvas && context) setup(canvas,context);
+  else document.querySelector('.picker')?.remove();
+
+  function setup(canvas:HTMLCanvasElement, ctx:CanvasRenderingContext2D){
+    const prev=document.querySelector<HTMLButtonElement>('.picker .prev')!;
+    const next=document.querySelector<HTMLButtonElement>('.picker .next')!;
+    const zh=document.documentElement.lang.startsWith('zh');
+    if(!zh){
+      prev.setAttribute('aria-label','Previous background');
+      next.setAttribute('aria-label','Next background');
+    }
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const {sin,cos,PI}=Math;
+    let w=0,h=0,scene=1,t=0,last=0,frame=0;
+    let active=false,tx=0,ty=0,x=0,y=0;
+    let light=false;
+    function haze(cx:number,cy:number,rx:number,ry:number,color:string,alpha:number,tilt=0){
+      ctx.save();
+      ctx.translate(cx*w,cy*h);
+      ctx.rotate(tilt);
+      ctx.scale(rx*w,ry*h);
+      const g=ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,color);
+      g.addColorStop(1,color+'00');
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=g;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    function dusk(){
+      const a=sin(t*.24)+x*.36;
+      const b=cos(t*.32)+y*.28;
+      haze(.56+.13*a,.42,.68,.68,'#6550e8',.19);
+      haze(.8,.52+.16*b,.54,.37,'#df7eae',.19,-.32);
+      haze(.32+.15*b,.72,.56,.24,'#377bfc',.2,-.26);
+      haze(.68+.1*a,.58+.1*b,.57,.105,'#ffae86',.2,-.24+.13*a);
+      haze(.53,.82,.84,.28,light?'#f3f3f7':'#08090d',.86,-.14);
+    }
+    function dust(){
+      haze(.65,.55,.62,.55,'#329fac',.09);
+      const cols=Math.min(116,Math.ceil(w/12));
+      const rows=Math.min(80,Math.ceil(h/12));
+      ctx.fillStyle=light?'#145878':'#a1e8f2';
+      for(let j=0;j<rows;j++){
+        const v=j/rows;
+        const swell=sin(v*6+t*.3);
+        for(let i=0;i<cols;i++){
+          const u=i/cols;
+          const z=sin(u*7+v*4+t*.42+x)+cos(u*4-v*6+t*.33+y);
+          const px=w*(u+.03*swell*z+.04*v);
+          const py=h*(v+.086*z+.03*sin(u*9+t*.4));
+          const r=.65+.43*(z+1);
+          ctx.globalAlpha=.09+.26*(.5+.5*sin(z*2+v*7+t*.45));
+          ctx.beginPath();ctx.arc(px,py,r,0,PI*2);ctx.fill();
+        }
+      }
+    }
+    function ripples(){
+      haze(.67,.55,.55,.62,'#afa48b',.065);
+      ctx.strokeStyle=light?'#664835':'#eed8bd';
+      ctx.lineWidth=.85;
+      ctx.translate(w*(.67+.045*x),h*(.56+.055*y));
+      const size=Math.max(w,h);
+      for(let i=0;i<48;i++){
+        const p=(i+t*.65)%48/48;
+        const r=size*(.035+p*.89);
+        ctx.globalAlpha=.24*sin(PI*p)**.7*(.72+.28*cos(24*p-t*.4));
+        ctx.beginPath();
+        for(let k=0;k<=160;k++){
+          const a=k*PI/80;
+          const d=r*(1+.13*sin(3*a+4*p+t*.21)+.075*cos(5*a-7*p-t*.26));
+          ctx.lineTo(d*cos(a),d*sin(a)*.73);
+        }
+        ctx.closePath();ctx.stroke();
+      }
+    }
+    function prism(){
+      const a=.58+.22*sin(t*.22)+x*.08;
+      const b=.55+.15*cos(t*.29)+y*.08;
+      haze(a,b,.55,.53,'#598bfc',.13);
+      const pitch=Math.max(14,w/60);
+      for(let i=0;i<w;i+=pitch){
+        const u=i/w;
+        const strength=Math.exp(-9*(u-a)**2);
+        const center=h*(b+.24*sin(u*5+t*.36));
+        const beam=ctx.createLinearGradient(0,center-h*.48,0,center+h*.48);
+        beam.addColorStop(0,'#7188ff00');
+        beam.addColorStop(.38,'#657eff');
+        beam.addColorStop(.51,light?'#306ca7':'#b8edff');
+        beam.addColorStop(.61,'#b092fa');
+        beam.addColorStop(1,'#7188ff00');
+        ctx.fillStyle=beam;
+        for(let j=0;j<10;j++){
+          ctx.globalAlpha=strength*(.045+.22*(j/9)**3);
+          ctx.fillRect(i+j*pitch/10,0,pitch/10+.4,h);
+        }
+      }
+    }
+    const scenes=[dusk,dust,ripples,prism];
+    function draw(){
+      if(!w || !h)return;
+      light=document.documentElement.dataset.theme==='light';
+      ctx.clearRect(0,0,w,h);
+      ctx.save();
+      scenes[scene-1]();
+      ctx.restore();
+    }
+    function loop(now:number){
+      frame=0;
+      if(motion.matches||!active||document.hidden)return;
+      if(now-last>=32){
+        t+=Math.min(.06,(now-last)/1000);
+        last=now;
+        x+=(tx-x)*.055;y+=(ty-y)*.055;
+        draw();
+      }
+      start();
+    }
+    function start(){
+      if(!frame&&!motion.matches&&active&&!document.hidden)frame=requestAnimationFrame(loop);
+    }
+    function select(n:number){
+      scene=n;
+      draw();
+      if(!motion.matches)canvas.animate([{opacity:.15},{opacity:1}],{duration:500,easing:'ease-out'});
+    }
+    prev.onclick=()=>select((scene+scenes.length-2)%scenes.length+1);
+    next.onclick=()=>select(scene%scenes.length+1);
+    motion.onchange=start;
+    window.addEventListener('keydown',e=>{
+      if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||!active)return;
+      if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable],nav,dialog'))return;
+      if(/^[1-4]$/.test(e.key))select(Number(e.key));
+      if(e.key==='ArrowRight')next.click();
+      if(e.key==='ArrowLeft')prev.click();
+    });
+    window.addEventListener('pointermove',e=>{
+      if(!active||motion.matches||e.pointerType==='touch')return;
+      tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;
+    });
+    document.addEventListener('visibilitychange',start);
+    new IntersectionObserver(([entry])=>{active=entry.isIntersecting;start()}).observe(canvas);
+    new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    new ResizeObserver(([entry])=>{
+      w=entry.contentRect.width;h=entry.contentRect.height;
+      const scale=Math.min(devicePixelRatio,1.6,2000/Math.max(w,h,1));
+      canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+      ctx.setTransform(scale,0,0,scale,0,0);
+      draw();
+    }).observe(canvas);
+    const initial=new URLSearchParams(location.search).get('bg')||'';
+    select(/^[1-4]$/.test(initial)?Number(initial):1);
+  }
+</script>

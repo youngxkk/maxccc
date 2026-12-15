@@ -7,11 +7,11 @@
   }
 
   function getInitialLang() {
-    return normalizeLang((document.documentElement.dataset.localePage ? document.documentElement.lang : localStorage.getItem("lang")) || document.documentElement.lang || navigator.language);
+    return normalizeLang((document.documentElement.dataset.localePage ? document.documentElement.lang : i18n.preference("lang")) || document.documentElement.lang || navigator.language);
   }
 
   function getInitialTheme() {
-    return localStorage.getItem("theme") || "light";
+    return i18n.preference("theme") || "light";
   }
 
   let currentLang = getInitialLang();
@@ -20,7 +20,7 @@
   function applyLanguage(lang) {
     currentLang = normalizeLang(lang);
     document.documentElement.lang = currentLang;
-    localStorage.setItem("lang", currentLang);
+    i18n.preference("lang", currentLang);
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -38,7 +38,7 @@
     } else {
       document.documentElement.setAttribute("data-theme", "light");
     }
-    localStorage.setItem("theme", currentTheme);
+    i18n.preference("theme", currentTheme);
 
     const sunIcon = document.getElementById("theme-icon-sun");
     const moonIcon = document.getElementById("theme-icon-moon");
@@ -56,27 +56,10 @@
   }
 
   function initNav() {
-    const langBtn = document.querySelector(".lang-btn");
-    const langDropdown = document.querySelector(".lang-dropdown");
     const themeBtn = document.querySelector(".theme-toggle");
-
-    if (langBtn && langDropdown) {
-      langBtn.addEventListener("click", (event) => {
-        event.stopPropagation();
-        langDropdown.classList.toggle("show");
-      });
-
-      langDropdown.querySelectorAll("button").forEach((button) => {
-        button.addEventListener("click", () => {
-          applyLanguage(button.getAttribute("data-lang"));
-          langDropdown.classList.remove("show");
-        });
-      });
-
-      document.addEventListener("click", () => {
-        langDropdown.classList.remove("show");
-      });
-    }
+    document.querySelectorAll(".lang-dropdown button[data-lang]").forEach(button => {
+      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+    });
 
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
@@ -85,7 +68,37 @@
     }
   }
 
+  // Use only complete sets of character indices so each character is equally likely.
+  function generatePassword({ length, uppercase, numbers, symbols }) {
+    if (!Number.isInteger(length) || length < 1 || length > 1024) {
+      throw new RangeError("Invalid password length");
+    }
+    let pool = "abcdefghijklmnopqrstuvwxyz";
+    if (uppercase) pool += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if (numbers) pool += "0123456789";
+    if (symbols) pool += "!@#$%^&*()_+-=[]{}|;:,.<>?";
+    const limit = 256 - (256 % pool.length);
+    const bytes = new Uint8Array(length + 16);
+    let result = "";
+    while (result.length < length) {
+      crypto.getRandomValues(bytes);
+      for (const byte of bytes) {
+        if (byte >= limit) continue;
+        result += pool[byte % pool.length];
+        if (result.length === length) break;
+      }
+    }
+    return result;
+  }
+
   window.ToolShell = {
+    generatePassword,
+    reverseText(text) {
+      // Keep emoji sequences and combining accents together when reversing.
+      if (!Intl.Segmenter) return Array.from(text).reverse().join("");
+      const segments = new Intl.Segmenter(currentLang, { granularity: "grapheme" });
+      return Array.from(segments.segment(text), item => item.segment).reverse().join("");
+    },
     getLang() {
       return currentLang;
     },

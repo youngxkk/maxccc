@@ -82,7 +82,7 @@ const toolPayload = JSON.stringify(toolDictionaries.textconvert).replace(/</g, "
 
       elements.upper.addEventListener("click", () => updateText(elements.input.value.toUpperCase()));
       elements.lower.addEventListener("click", () => updateText(elements.input.value.toLowerCase()));
-      elements.reverse.addEventListener("click", () => updateText(elements.input.value.split("").reverse().join("")));
+      elements.reverse.addEventListener("click", () => updateText(shell.reverseText(elements.input.value)));
       elements.trim.addEventListener("click", () => updateText(elements.input.value.trim()));
       elements.copy.addEventListener("click", copyText);
 

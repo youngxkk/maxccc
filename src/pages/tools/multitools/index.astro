@@ -270,18 +270,7 @@ const toolPayload = JSON.stringify(toolDictionaries.multitools).replace(/</g, "\
       }
 
       function renderPassword() {
-        const chars = {
-          lower: "abcdefghijklmnopqrstuvwxyz",
-          upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-          num: "0123456789",
-          sym: "!@#$%^&*()_+-=[]{}|;:,.<>?"
-        };
-        let pool = chars.lower;
-        if (state.password.uppercase) pool += chars.upper;
-        if (state.password.numbers) pool += chars.num;
-        if (state.password.symbols) pool += chars.sym;
-        let next = "";
-        for (let i = 0; i < state.password.length; i += 1) next += pool.charAt(Math.floor(Math.random() * pool.length));
+        const next = shell.generatePassword(state.password);
         document.getElementById("mt-password-output").textContent = next;
         document.getElementById("mt-length-value").textContent = String(state.password.length);
       }
@@ -399,7 +388,7 @@ const toolPayload = JSON.stringify(toolDictionaries.multitools).replace(/</g, "\
       });
       document.getElementById("mt-reverse").addEventListener("click", () => {
         const el = document.getElementById("mt-text-input");
-        el.value = el.value.split("").reverse().join("");
+        el.value = shell.reverseText(el.value);
       });
 
       document.getElementById("mt-height-input").addEventListener("input", renderBMI);

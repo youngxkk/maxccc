@@ -1,0 +1,34 @@
+@import "./fonts/fraunces.css";
+
+body:has(.studio) {
+  font-family: system-ui, sans-serif;
+}
+
+.studio .intro h1,
+.studio .work-heading,
+.studio .principles h2 {
+  font-family: "Syne Variable", system-ui, sans-serif;
+  font-weight: 780;
+  letter-spacing: -.055em;
+}
+
+.studio .intro p {
+  font-family: "Syne Variable", system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.studio .work .identity h3 {
+  font-family: "Fraunces Variable", system-ui, sans-serif;
+  font-weight: 580;
+  letter-spacing: -.043em;
+}
+
+.studio .intro h1:lang(en) {
+  font-size: min(6.2vw, 12vh, 142px);
+  line-height: .99;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 760px) {
+  .studio .intro h1:lang(en) { font-size: min(9.6vw, 78px); }
+}

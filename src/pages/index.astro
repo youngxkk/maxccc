@@ -2,16 +2,22 @@
 import { languageFor } from "../i18n/site";
 import AppTags from "../components/home/AppTags.astro";
 import { summary } from "../components/home/summaries";
-import Sculpture from "../components/home/Sculpture.astro";
+import "../components/home/typography.css";
+import Background from "../components/home/Background.astro";
 import MainFooter from "../components/MainFooter.astro";
 import MainNav from "../components/MainNav.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { sharedDictionary } from "../i18n/dictionaries";
 import { apps } from "../data/apps";
 import { showToolsSection, tools } from "../data/tools";
 
 const locale = languageFor(Astro.url.pathname);
+const homeIcons: Record<string, string> = {
+  "staryi-go": "/images/staryi-go-home.png",
+  nexlaunch: "/images/nexlaunch-home.png",
+};
 const visibleApps = apps.filter(app => !app.hidden);
+const goIndex = visibleApps.findIndex(app => app.slug === "staryi-go");
+if (goIndex >= 0) visibleApps.splice(3, 0, ...visibleApps.splice(goIndex, 1));
 ---
 
 <BaseLayout
@@ -20,18 +26,15 @@ const visibleApps = apps.filter(app => !app.hidden);
   canonical="https://maxc.cc/"
   includeHomeStyles={true}
   includeHomeScript={true}
-  includeFirebaseAuth={true}
 >
   <MainNav />
   <main class="studio">
     <header class="opening">
       <div class="intro">
-        {locale.startsWith("zh") ? (
-          <h1>{sharedDictionary[locale].hero_title.slice(0, 2)}<br />{sharedDictionary[locale].hero_title.slice(2)}</h1>
-        ) : <h1 data-i18n="hero_title">Make something cool.</h1>}
-        <p data-i18n="hero_desc">干净、原生、不追踪你。</p>
+        <h1 data-i18n="hero_title">做点好玩的</h1>
+        <p data-i18n="hero_desc">始终纯粹，永远简洁，永无广告，永不追踪，保护隐私。</p>
       </div>
-      <Sculpture />
+      <Background />
       <a class="explore" href="#apps"><span>↓</span> Apps / {String(visibleApps.length).padStart(2, '0')}</a>
     </header>
 
@@ -43,7 +46,7 @@ const visibleApps = apps.filter(app => !app.hidden);
           <article class="work fade-up-entry">
             <a class="detail" href={app.external ? app.href : `/${app.slug}/`} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
               <small>{String(index + 1).padStart(2, '0')}</small>
-              <img src={app.slug === "staryi-go" ? "/images/staryi-go-home.png" : app.image} alt="" width="72" height="72" loading="lazy"/>
+              <img src={homeIcons[app.slug] ?? app.image} alt="" width="72" height="72" loading="lazy"/>
               <div class="identity">
                 <h3 class="app-logos" data-i18n={app.titleKey}>{app.name}</h3>
                 <AppTags app={app} />
@@ -78,8 +81,6 @@ const visibleApps = apps.filter(app => !app.hidden);
         </li>
       </ol>
       <p class="principles-foot">
-        <a href="/privacy-policy/" data-i18n="principles_privacy">每款 App 的细节在隐私政策里</a>
-        <span aria-hidden="true">·</span>
         <a href="/about/" data-i18n="principles_about">这个做法从何而来</a>
       </p>
     </section>
@@ -133,20 +134,21 @@ const visibleApps = apps.filter(app => !app.hidden);
   body:has(.studio) .nav-content,.studio {max-width:1920px;margin:auto;padding-inline:var(--edge)}
   .studio a {color:inherit;text-decoration:none}
   .opening {position:relative;min-height:max(660px,100svh);display:flex;align-items:center;isolation:isolate}
-  .intro {width:47%;padding-block:110px;pointer-events:none}
-  .explore,.work small {font:12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
-  .intro h1 {font-size:clamp(48px,min(7.3vw,12vh),142px);line-height:1.01;letter-spacing:-.075em;margin:0 0 .34em;overflow-wrap:anywhere;text-wrap:balance}
-  :lang(zh) .intro h1 {max-width:5em;line-height:1.13;letter-spacing:-.065em;font-size:clamp(56px,min(8.4vw,13vh),154px)}
+  .intro {width:min(50vw,100%);padding-block:110px;pointer-events:none}
+  .explore,.work small {font-size:12px;line-height:1.5;letter-spacing:.07em;text-transform:uppercase}
+  .intro h1 {font-size:clamp(48px,min(7.3vw,12vh),142px);line-height:1.01;letter-spacing:-.075em;margin:0 0 .34em;overflow-wrap:anywhere}
+  :lang(zh) .intro h1 {line-height:1.13;letter-spacing:-.065em;font-size:clamp(56px,min(8.4vw,13vh),154px)}
   .intro p {font-size:clamp(18px,1.6vw,30px);color:var(--text-secondary)}
+  :lang(zh) .intro p {line-height:1.75}
   .explore {position:absolute;bottom:32px;display:flex;align-items:center;gap:14px}
-  .explore span {border:1px solid var(--nav-border);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:22px sans-serif;transition:.35s}
+  .explore span {border:1px solid var(--nav-border);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:22px;transition:.35s}
   .explore:hover span {background:var(--accent);color:var(--bg-color);transform:translateY(4px)}
   .work-heading {font-size:clamp(60px,9vw,158px);letter-spacing:-.08em}
   .works {border-bottom:1px solid var(--nav-border)}
   .work {display:flex;align-items:center;border-top:1px solid var(--nav-border);gap:3vw}
   .detail {flex:1;min-width:0;display:grid;grid-template-columns:3ch 72px minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:3vw;padding:32px 0}
   .detail img {border-radius:23%;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
-  .detail h3 {overflow-wrap:anywhere;font-size:clamp(24px,3vw,56px);letter-spacing:-.05em;transition:.4s}
+  .detail h3 {overflow-wrap:anywhere;font-size:clamp(24px,3vw,56px);transition:color .4s}
   .detail p,.work small {color:var(--text-secondary)}
   .detail:hover img {transform:rotate(-9deg) scale(1.2)}
   .detail:hover h3 {color:var(--accent)}
@@ -163,9 +165,10 @@ const visibleApps = apps.filter(app => !app.hidden);
   }
   @media(max-width:760px) {
     .opening {width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:100px 0 72px;min-height:100svh}
-    .intro br {display:none}
-    .intro {width:100%;padding:0}
-    .intro h1,:lang(zh) .intro h1 {font-size:clamp(46px,11.5vw,78px);max-width:none}
+    :lang(zh) .intro p {font-size:clamp(14px,4.6vw,18px)}
+    .intro {width:min(80vw,100%);padding:0}
+    .intro h1 {font-size:clamp(36px,11.5vw,78px)}
+    :lang(zh) .intro h1 {font-size:min(10vw,78px)}
     .explore {font-size:10px}
     .explore {bottom:18px}
     .detail {grid-template-columns:48px minmax(0,1fr);padding:22px 0;gap:6px 14px}
@@ -184,4 +187,5 @@ const visibleApps = apps.filter(app => !app.hidden);
     .studio * {transition:none!important;animation:none!important}
     .studio .fade-up-entry {opacity:1;transform:none}
   }
+
 </style>

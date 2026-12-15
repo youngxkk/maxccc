@@ -8,10 +8,15 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "npm run build && node scripts/check-seo.mjs && node scripts/check-i18n.mjs --structure-only && node scripts/check-runtime.mjs",
+    "check:translations": "node scripts/i18n-extract.mjs --check",
     "i18n:extract": "node scripts/i18n-extract.mjs"
   },
   "dependencies": {
     "astro": "^5.5.5",
     "parse5": "^7.3.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

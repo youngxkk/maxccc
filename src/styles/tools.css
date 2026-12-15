@@ -1,0 +1,4 @@
+@import "./outfit/outfit.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -4,9 +4,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { Script, runInNewContext } from 'node:vm';
 import { parse } from 'parse5';
 // Inspect current English build output so newly added copy cannot silently fall back to English.
-execFileSync(process.execPath, ['scripts/i18n-extract.mjs', '--check'], { stdio: 'inherit' });
+if (!process.argv.includes('--structure-only')) execFileSync(process.execPath, ['scripts/i18n-extract.mjs', '--check'], { stdio: 'inherit' });
 const read = path => readFileSync(`dist/${path}`, 'utf8');
-const files = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'));
+const htmlFiles = new Set(readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html')));
+// Standalone games have one static URL shared by all languages.
+const files = [...htmlFiles].filter(file => !file.startsWith('games/'));
 // Mirrors src/i18n/site.ts.
 const prefixes = [['', 'en'], ['zh-cn/', 'zh-CN'], ['zh-tw/', 'zh-TW'], ['ja/', 'ja'], ['ko/', 'ko'], ['es/', 'es'], ['pt-br/', 'pt-BR'], ['fr/', 'fr'], ['de/', 'de'], ['it/', 'it'], ['nl/', 'nl'], ['pl/', 'pl'], ['sv/', 'sv'], ['ru/', 'ru'], ['tr/', 'tr'], ['id/', 'id'], ['vi/', 'vi'], ['th/', 'th'], ['hi/', 'hi'], ['ar/', 'ar']];
 const prefixPattern = new RegExp(`^/(${prefixes.slice(1).map(([prefix]) => prefix.slice(0, -1)).join('|')})(?=/|$)`);
@@ -58,6 +60,10 @@ for (const file of files) {
       const href = attr(node, 'href');
       if (href?.startsWith('/') && !href.startsWith('//') && !attr(node, 'hreflang')) {
         const target = new URL(href, canonical).pathname;
+        if (target.startsWith('/games/')) {
+          assert.ok(htmlFiles.has(target.slice(1) + 'index.html'), `Missing game: ${target}`);
+          continue;
+        }
         if (!/\.[a-z]+$/.test(target)) assert.equal(languageOf(target), lang, `Language lost in link on ${file}: ${href}`);
       }
     }
@@ -65,11 +71,10 @@ for (const file of files) {
   const bootstrap = nodes.find(n => n.tagName === 'script' && n.childNodes?.some(c => c.value?.includes('window.invisilabI18n =')));
   const sandbox = { window: {}, document: { documentElement: { lang, dataset: { localePage: 'true' } } }, localStorage: { getItem: () => 'zh-TW' }, navigator: { language: 'zh-TW' } };
   runInNewContext(bootstrap.childNodes.map(n => n.value || '').join(''), sandbox);
-  // Execute product dictionary extensions too: only this locale and English are loaded.
-  for (const node of nodes.filter(n => n.tagName === 'script')) {
-    const code = (node.childNodes || []).map(n => n.value || '').join('');
-    if (code.includes('Object.assign(window.invisilabI18n.shared[lang]')) runInNewContext(code, sandbox);
-  }
+  const i18n = sandbox.window.invisilabI18n;
+  assert.equal(Object.keys(i18n.shared[lang]).length, 0, `Redundant dictionary in ${file}`);
+  assert.equal(html.includes('src="/firebase-auth.js"'), base === 'dashboard/', `Unexpected auth script on ${file}`);
+  assert.ok(!html.includes('Object.assign(window.invisilabI18n.shared'), `Embedded product dictionaries in ${file}`);
   assert.equal(sandbox.window.invisilabI18n.getLang(), lang, `Stored preference overrides URL: ${file}`);
   assert.equal(sandbox.window.invisilabI18n.pathFor('/dashboard/'), `/${prefixes.find(([, language]) => language === lang)[0]}dashboard/`);
   count++;
