@@ -43,7 +43,7 @@ const visibleApps = apps.filter(app => !app.hidden);
           <article class="work fade-up-entry">
             <a class="detail" href={app.external ? app.href : `/${app.slug}/`} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
               <small>{String(index + 1).padStart(2, '0')}</small>
-              <img src={app.image} alt="" width="72" height="72" loading="lazy"/>
+              <img src={app.slug === "staryi-go" ? "/images/staryi-go-home.png" : app.image} alt="" width="72" height="72" loading="lazy"/>
               <div class="identity">
                 <h3 class="app-logos" data-i18n={app.titleKey}>{app.name}</h3>
                 <AppTags app={app} />
