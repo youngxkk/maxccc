@@ -18,10 +18,20 @@ const practical = practicalGuides.find(item => item.slug === guide.slug);
 const screenshot = practical && 'image' in practical ? practical.image : undefined;
 const imageAlt = 'imageAlt' in guide ? guide.imageAlt : '';
 const url = `https://maxc.cc${path(`/guides/${guide.slug}/`)}`;
-const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: url, inLanguage: lang, author: { '@id': 'https://maxc.cc/#organization' }, about: { '@id': `https://maxc.cc${path(`/${guide.product}/`)}#application` } };
+const articleNode = {
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: guide.title,
+  description: guide.description,
+  mainEntityOfPage: url,
+  inLanguage: lang,
+  author: { '@id': 'https://maxc.cc/#organization' },
+  publisher: { '@id': 'https://maxc.cc/#organization' },
+  about: { '@id': `https://maxc.cc${path(`/${guide.product}/`)}#application` },
+  ...(screenshot ? { image: `https://maxc.cc${screenshot.src}` } : {}),
+};
 ---
-<DiscoveryLayout title={`${guide.title} | invisilab`} description={guide.description}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+<DiscoveryLayout title={`${guide.title} | invisilab`} description={guide.description} extraGraph={[articleNode]}>
   <nav aria-label="面包屑"><a href={path("/")}>invisilab</a><span>/</span><a href={path("/guides/")}>使用指南</a></nav>
   <article>
     <h1>{guide.title}</h1><p>{guide.description}</p>

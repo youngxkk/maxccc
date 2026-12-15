@@ -28,7 +28,7 @@ invisilab — 干净、原生、不追踪你|invisilab — 乾淨、原生、不
 invisilab 应用目录 — Mac、iPhone 与 iPad 软件|invisilab App 目錄 — Mac、iPhone 與 iPad 軟體|invisilab App Directory — Software for Mac, iPhone and iPad
 / 应用目录|/ App 目錄|/ Apps
 为 Mac、iPhone 和 iPad 打造的应用|為 Mac、iPhone 和 iPad 打造的 App|Apps made for Mac, iPhone and iPad
-从效率工具到日常生活，找到适合自己的应用。每个产品页都提供功能介绍和 App Store 下载入口。|從效率工具到日常生活，找到適合自己的 App。每個產品頁都提供功能介紹和 App Store 下載入口。|Find an app for work or everyday life. Each product page includes features and an official App Store download link.
+干净、原生、不追踪你。从效率工具到日常生活，找到适合自己的应用。每个产品页都提供功能介绍和 App Store 下载入口。|乾淨、原生、不追蹤你。從效率工具到日常生活，找到適合自己的 App。每個產品頁都提供功能介紹和 App Store 下載入口。|Clean, native, and not tracking you. Find an app for work or everyday life. Each product page includes features and an official App Store download link.
 探索 invisilab 的星弈围棋、NexPaste 剪贴板、Transnap 翻译、invsi 私密空间、精灵壁纸、菠萝英语和 Are You OK，查看功能、适用设备与官方下载链接。|探索 invisilab 的星弈圍棋、NexPaste 剪貼簿、Transnap 翻譯、invsi 私密空間、精靈壁紙、鳳梨英語和 Are You OK，查看功能、支援裝置與官方下載連結。|Explore StarYi Go, NexPaste, Transnap, invsi, Pixie Wallpaper, Pineapple English and Are You OK. Find features, supported devices and official downloads.
 应用使用指南 — Mac 剪贴板、离线翻译与 iPhone 应用|App 使用指南 — Mac 剪貼簿、離線翻譯與 iPhone App|App Guides — Mac Clipboard History, Offline Translation and iPhone Apps
 / 使用指南|/ 使用指南|/ Guides

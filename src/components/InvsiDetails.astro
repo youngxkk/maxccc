@@ -1,7 +1,10 @@
 ---
 import { invsiLanguages, invsiSeoFor, type InvsiLanguage } from '../data/invsi-seo';
+import { localizedGuides } from '../i18n/guides';
+import { localizedPath } from '../i18n/site';
 const { lang } = Astro.props as { lang: InvsiLanguage };
 const product = invsiSeoFor(lang);
+const relatedGuides = localizedGuides(lang).filter(guide => guide.product === 'invsi');
 ---
 <section class="product-details" aria-labelledby="invsi-details-title">
   <h2 id="invsi-details-title">{product.heading}</h2>
@@ -9,6 +12,7 @@ const product = invsiSeoFor(lang);
   <ul>{product.features.map(feature => <li>{feature}</li>)}</ul>
   <h3>{product.faqHeading}</h3>
   {product.questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+  {relatedGuides.length > 0 && <nav class="related-guides" aria-label="相关使用指南"><h3>使用指南</h3>{relatedGuides.map(guide => <a href={localizedPath(`/guides/${guide.slug}/`, lang)}>{guide.title} →</a>)}</nav>}
   <div class="languages" aria-label="Languages">{invsiLanguages.map(locale => <a href={locale.path} lang={locale.lang} hreflang={locale.lang} aria-current={locale.lang === lang ? 'page' : undefined}>{locale.label}</a>)}</div>
 </section>
 <style>
@@ -20,6 +24,8 @@ const product = invsiSeoFor(lang);
   details { border-bottom:1px solid #8883; padding:16px 0; }
   summary { cursor:pointer; font-size:15px; line-height:1.6; }
   details p { margin-top:12px; }
+  .related-guides { margin-top:24px; }
+  .related-guides a { color:inherit; font-size:14px; line-height:1.8; text-underline-offset:4px; }
   .languages { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:30px; font-size:13px; }
   .languages a { color:inherit; text-underline-offset:4px; }
 </style>

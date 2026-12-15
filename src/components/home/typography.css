@@ -7,18 +7,18 @@ body:has(.studio) {
 .studio .intro h1,
 .studio .work-heading,
 .studio .principles h2 {
-  font-family: "Syne Variable", system-ui, sans-serif;
+  font-family: "Syne Variable", "Syne Fallback", system-ui, sans-serif;
   font-weight: 780;
   letter-spacing: -.055em;
 }
 
 .studio .intro p {
-  font-family: "Syne Variable", system-ui, sans-serif;
+  font-family: "Syne Variable", "Syne Fallback", system-ui, sans-serif;
   font-weight: 500;
 }
 
 .studio .work .identity h3 {
-  font-family: "Fraunces Variable", system-ui, sans-serif;
+  font-family: "Fraunces Variable", "Fraunces Fallback", Georgia, serif;
   font-weight: 580;
   letter-spacing: -.043em;
 }

@@ -4,15 +4,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Keep content visible if scripting or observation isn't available.
     if (!motion.matches && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
+            let batchIndex = 0;
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
-                entry.target.classList.remove('entry-pending');
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                const delay = Math.min(batchIndex++, 5) * 55;
+                el.style.transitionDelay = delay ? delay + 'ms' : '';
+                el.classList.remove('entry-pending');
+                observer.unobserve(el);
+                window.setTimeout(() => { el.style.transitionDelay = ''; }, delay + 700);
             }
-        }, { rootMargin: '0px 0px 60px 0px' });
+        }, { rootMargin: '0px 0px -30px 0px', threshold: 0.04 });
 
-        document.querySelectorAll('.fade-up-entry').forEach((el, index) => {
-            el.style.transitionDelay = (index % 6) * 60 + 'ms';
+        document.querySelectorAll('.fade-up-entry').forEach(el => {
             el.classList.add('entry-pending');
             observer.observe(el);
         });
@@ -52,10 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.documentElement.setAttribute('data-theme', 'light');
             moonIcon.style.display = 'block';
             sunIcon.style.display = 'none';
+            themeBtn.setAttribute('aria-pressed', 'true');
         } else {
             document.documentElement.removeAttribute('data-theme');
             moonIcon.style.display = 'none';
             sunIcon.style.display = 'block';
+            themeBtn.setAttribute('aria-pressed', 'false');
         }
     }
 

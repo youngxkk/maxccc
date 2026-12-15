@@ -3,6 +3,7 @@ import MainNav from "../components/MainNav.astro";
 import "../styles/tools.css";
 import ToolFooter from "../components/ToolFooter.astro";
 import BaseLayout from "./BaseLayout.astro";
+import { versionedAsset } from "../data/asset-version";
 
 type Props = {
   title: string;
@@ -33,7 +34,7 @@ const {
 >
   <Fragment slot="head">
     <link rel="icon" href={`data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${icon}</text></svg>`} />
-    <script is:inline src="/tool-shell.js"></script>
+    <script is:inline src={versionedAsset("/tool-shell.js")}></script>
     <style is:inline>
       :root {
         --tool-bg: #f8fafc;

@@ -44,7 +44,7 @@ export function localizedPath(path: string, lang: Locale) {
   return `${localeOf(lang).prefix}${basePath(path)}`;
 }
 export const localizedPaths = new Set([
-  '/', '/about/', '/apps/', '/guides/', '/staryi-go/', '/nexpaste/', '/transnap/', '/invsi/', '/pixie-wallpaper/',
+  '/', '/about/', '/apps/', '/guides/', '/staryi-go/', '/nexpaste/', '/transnap/', '/nexlaunch/', '/invsi/', '/pixie-wallpaper/',
   '/pineapple-english/', '/are-you-ok/', '/strawberry-diary/',
   '/privacy-policy/', '/terms-of-use/', '/user-agreement/', '/support/', '/creators/', '/free-membership/', '/thanks/', '/dashboard/', '/404/',
   ...['multitools', 'password', 'units', 'wordcount', 'textconvert', 'bmi'].map(slug => `/tools/${slug}/`),

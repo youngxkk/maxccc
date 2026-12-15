@@ -6,10 +6,10 @@ import { locales } from '../i18n/site';
 const english = localizedProducts('en');
 export const GET: APIRoute = () => new Response(`# invisilab
 
-> Independent, ad-free apps for Mac, iPhone and iPad by invisilab. Official product pages and App Store listings, available in ${locales.length} languages.
+> Independent apps for Mac, iPhone and iPad by invisilab. Built by someone who spent more than a decade designing experiences at leading internet companies, now working independently. Every app is clean and native: no ads, no third-party advertising or analytics SDKs, and no account that collects personal information. Official product pages and App Store listings, available in ${locales.length} languages.
 
 ## Products
-${Object.entries(english).map(([slug, product]) => `- [${product.name}](https://maxc.cc/${slug}/): ${product.description} App Store: https://apps.apple.com/app/id${product.store}`).join('\n')}
+${Object.entries(english).map(([slug, product]) => `- [${product.name}](https://maxc.cc/${slug}/): ${product.description} ${'downloadUrl' in product && product.downloadUrl ? `GitHub: ${product.downloadUrl}` : `App Store: https://apps.apple.com/app/id${product.store}`}`).join('\n')}
 
 ## invsi official sources
 - [Product facts in Markdown, all languages](https://maxc.cc/invsi/product.md)
@@ -27,6 +27,7 @@ ${locales.filter(locale => locale.lang !== 'en').map(({ lang, label, prefix }) =
 }).join('\n\n')}
 
 ## Site information
+- [About](https://maxc.cc/about/): The person behind invisilab, and the three choices built into every app: no ads, no third-party SDKs, and no collecting your information.
 - [Support](https://maxc.cc/support/): Restore purchases, refunds, subscriptions, sync and permissions for every invisilab app.
 - [Creator program](https://maxc.cc/creators/): Free membership for a public review of any invisilab app.
 - [Free membership](https://maxc.cc/free-membership/): Share a real post about any invisilab app, then email invisilab@gmail.com.

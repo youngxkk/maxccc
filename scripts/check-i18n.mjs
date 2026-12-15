@@ -73,7 +73,7 @@ for (const file of files) {
   runInNewContext(bootstrap.childNodes.map(n => n.value || '').join(''), sandbox);
   const i18n = sandbox.window.invisilabI18n;
   assert.equal(Object.keys(i18n.shared[lang]).length, 0, `Redundant dictionary in ${file}`);
-  assert.equal(html.includes('src="/firebase-auth.js"'), base === 'dashboard/', `Unexpected auth script on ${file}`);
+  assert.equal(/src="\/firebase-auth\.js(\?v=[a-f0-9]+)?"/.test(html), base === 'dashboard/', `Unexpected auth script on ${file}`);
   assert.ok(!html.includes('Object.assign(window.invisilabI18n.shared'), `Embedded product dictionaries in ${file}`);
   assert.equal(sandbox.window.invisilabI18n.getLang(), lang, `Stored preference overrides URL: ${file}`);
   assert.equal(sandbox.window.invisilabI18n.pathFor('/dashboard/'), `/${prefixes.find(([, language]) => language === lang)[0]}dashboard/`);

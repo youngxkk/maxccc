@@ -26,6 +26,7 @@ const englishOnly = !isHandwritten(languageFor(Astro.url.pathname));
   title={title}
   description={description}
   canonical={canonical}
+  noindex={englishOnly}
   includeHomeStyles={true}
   includeHomeScript={true}
 >

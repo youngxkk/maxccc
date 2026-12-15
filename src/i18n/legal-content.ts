@@ -53,8 +53,8 @@ export const legalSharedContent = {
 <p>因本协议引起的争议，双方应先友好协商；协商不成的，按照适用的强制性法律、用户所在地、服务提供地以及有管辖权机构的要求处理。本协议的任何条款均不限制你依据当地法律享有的消费者权利。</p>
 <p>联系我们：deepseals#icloud.com（请将 # 替换为 @）</p>`,
     legal_pp_title: "隐私政策",
-    legal_pp_html: `<p class="legal-meta">最后更新：2026 年 11 月 26 日</p>
-<p>invisilab（以下称「我们」）重视你的隐私。本政策说明我们的网站 <strong>maxc.cc</strong> 和 App（星弈围棋、NexPaste、Transnap、invsi、菠萝英语、精灵壁纸、Are You OK 等）会处理哪些信息、为什么处理，以及你有哪些选择。</p>
+    legal_pp_html: `<p class="legal-meta">最后更新：2026 年 12 月 15 日</p>
+<p>invisilab（以下称「我们」）重视你的隐私。本政策说明我们的网站 <strong>maxc.cc</strong> 和 App（星弈围棋、NexPaste、Transnap、NexLaunch、invsi、菠萝英语、精灵壁纸、Are You OK 等）会处理哪些信息、为什么处理，以及你有哪些选择。</p>
 <h2>我们的原则</h2>
 <ul>
 <li>我们的 App 没有广告，不集成第三方广告或统计 SDK，也不出售你的任何信息。</li>
@@ -101,6 +101,10 @@ export const legalSharedContent = {
 <li>收藏默认保存在本机。Pro 用户可以开启 iCloud 同步，收藏数据保存在你自己的 iCloud 中。</li>
 <li>保存壁纸时，App 只申请「添加到照片」权限，不读取你的相册。快捷指令功能在你的设备上运行。</li>
 </ul>
+<p><strong>NexLaunch</strong></p>
+<ul>
+<li>开源的 macOS 启动台工具，完全在你的 Mac 本地运行，不发起网络请求，不收集任何数据。</li>
+</ul>
 <p><strong>Are You OK</strong></p>
 <ul>
 <li>这是唯一需要我们服务器参与的 App。为了在你没有按时打卡时代你发出提醒邮件，App 会把以下信息发送到我们部署在 Cloudflare 上的服务：一个随机生成的设备标识（不与你的身份关联）、紧急联系人的邮箱地址、你填写的邮件主题和正文、打卡间隔和最近一次打卡时间。</li>
@@ -112,7 +116,8 @@ export const legalSharedContent = {
 <p>所有付款由 Apple 处理。我们只通过 Apple 的 StoreKit 获知购买和订阅状态，无法获取你的付款信息、Apple 账号或姓名。</p>
 <h2>3. 网站 maxc.cc</h2>
 <ul>
-<li><strong>登录（可选）：</strong>如果你在网站上使用 Google 登录，我们会通过 Firebase Authentication 获得你的账号标识、显示名称、邮箱和头像，用于显示登录状态。</li>
+<li><strong>托管与访问：</strong>网站通过 Cloudflare 托管与分发。访问网页时，Cloudflare 会按常规处理 IP 地址等基础网络请求信息用于内容分发与安全防护。公开页面不加载任何第三方统计、广告或字体 CDN 脚本。</li>
+<li><strong>登录（可选）：</strong>仅在控制台页面（/dashboard/）加载 Google Firebase Authentication。如果你主动使用 Google 登录，我们会获得你的账号标识、显示名称、邮箱和头像，用于显示登录状态。</li>
 <li><strong>本地存储：</strong>网站使用浏览器的本地存储记住语言、主题和登录状态。</li>
 <li><strong>在线工具：</strong>网站上的在线工具在你的浏览器本地处理文件，不会上传到我们的服务器。</li>
 </ul>
@@ -121,8 +126,9 @@ export const legalSharedContent = {
 <h2>5. 我们使用的第三方服务</h2>
 <ul>
 <li><strong>Apple：</strong>App Store 购买、iCloud / CloudKit 同步、系统翻译、面容 ID / 触控 ID、屏幕使用时间等系统能力（各 App）；</li>
-<li><strong>Google Firebase：</strong>登录（仅网站）；</li>
-<li><strong>Cloudflare、Resend：</strong>服务器与邮件发送（仅 Are You OK）；</li>
+<li><strong>Cloudflare：</strong>网站托管与内容分发（maxc.cc）以及提醒服务后端（Are You OK）；</li>
+<li><strong>Resend：</strong>邮件发送（仅 Are You OK）；</li>
+<li><strong>Google Firebase：</strong>可选登录（仅网站控制台页面）；</li>
 <li><strong>第三方图片 CDN：</strong>壁纸图片加载（仅精灵壁纸）。</li>
 </ul>
 <p>这些服务按照各自的隐私政策处理数据，其服务器可能位于你所在国家或地区以外。</p>
@@ -219,8 +225,8 @@ export const legalSharedContent = {
 <p>因本協議引起的爭議，雙方應先友好協商；協商不成的，依照適用的強制性法律、使用者所在地、服務提供地以及有管轄權機構的要求處理。本協議的任何條款均不限制你依據當地法律享有的消費者權利。</p>
 <p>聯絡我們：deepseals#icloud.com（請將 # 替換為 @）</p>`,
     legal_pp_title: "隱私權政策",
-    legal_pp_html: `<p class="legal-meta">最後更新：2026 年 11 月 26 日</p>
-<p>invisilab（以下稱「我們」）重視你的隱私。本政策說明我們的網站 <strong>maxc.cc</strong> 和 App（星弈圍棋、NexPaste、Transnap、invsi、鳳梨英語、精靈壁紙、Are You OK 等）會處理哪些資訊、為什麼處理，以及你有哪些選擇。</p>
+    legal_pp_html: `<p class="legal-meta">最後更新：2026 年 12 月 15 日</p>
+<p>invisilab（以下稱「我們」）重視你的隱私。本政策說明我們的網站 <strong>maxc.cc</strong> 和 App（星弈圍棋、NexPaste、Transnap、NexLaunch、invsi、鳳梨英語、精靈壁紙、Are You OK 等）會處理哪些資訊、為什麼處理，以及你有哪些選擇。</p>
 <h2>我們的原則</h2>
 <ul>
 <li>我們的 App 沒有廣告，不整合第三方廣告或統計 SDK，也不出售你的任何資訊。</li>
@@ -267,6 +273,10 @@ export const legalSharedContent = {
 <li>收藏預設儲存在本機。Pro 使用者可以開啟 iCloud 同步，收藏資料儲存在你自己的 iCloud 中。</li>
 <li>儲存桌布時，App 只要求「加入照片」權限，不讀取你的相簿。捷徑功能在你的裝置上執行。</li>
 </ul>
+<p><strong>NexLaunch</strong></p>
+<ul>
+<li>開源的 macOS 啟動台工具，完全在你的 Mac 本機執行，不發起網路請求，不收集任何資料。</li>
+</ul>
 <p><strong>Are You OK</strong></p>
 <ul>
 <li>這是唯一需要我們伺服器參與的 App。為了在你沒有按時打卡時代你寄出提醒郵件，App 會把以下資訊傳送到我們部署在 Cloudflare 上的服務：一個隨機產生的裝置識別碼（不與你的身分關聯）、緊急聯絡人的電子郵件地址、你填寫的郵件主旨和內文、打卡間隔和最近一次打卡時間。</li>
@@ -278,7 +288,8 @@ export const legalSharedContent = {
 <p>所有付款由 Apple 處理。我們只透過 Apple 的 StoreKit 得知購買和訂閱狀態，無法取得你的付款資訊、Apple 帳號或姓名。</p>
 <h2>3. 網站 maxc.cc</h2>
 <ul>
-<li><strong>登入（可選）：</strong>如果你在網站上使用 Google 登入，我們會透過 Firebase Authentication 取得你的帳號識別碼、顯示名稱、電子郵件和大頭貼，用於顯示登入狀態。</li>
+<li><strong>託管與存取：</strong>網站透過 Cloudflare 託管與分發。瀏覽網頁時，Cloudflare 會按常規處理 IP 位址等基礎網路請求資訊，用於內容分發與安全防護。公開頁面不載入任何第三方統計、廣告或字型 CDN 指令碼。</li>
+<li><strong>登入（可選）：</strong>僅在控制台頁面（/dashboard/）載入 Google Firebase Authentication。如果你主動使用 Google 登入，我們會取得你的帳號識別碼、顯示名稱、電子郵件和大頭貼，用於顯示登入狀態。</li>
 <li><strong>本機儲存：</strong>網站使用瀏覽器的本機儲存記住語言、主題和登入狀態。</li>
 <li><strong>線上工具：</strong>網站上的線上工具在你的瀏覽器本機處理檔案，不會上傳到我們的伺服器。</li>
 </ul>
@@ -287,8 +298,9 @@ export const legalSharedContent = {
 <h2>5. 我們使用的第三方服務</h2>
 <ul>
 <li><strong>Apple：</strong>App Store 購買、iCloud / CloudKit 同步、系統翻譯、Face ID / Touch ID、螢幕使用時間等系統能力（各 App）；</li>
-<li><strong>Google Firebase：</strong>登入（僅網站）；</li>
-<li><strong>Cloudflare、Resend：</strong>伺服器與郵件寄送（僅 Are You OK）；</li>
+<li><strong>Cloudflare：</strong>網站託管與內容分發（maxc.cc）以及提醒服務後端（Are You OK）；</li>
+<li><strong>Resend：</strong>郵件寄送（僅 Are You OK）；</li>
+<li><strong>Google Firebase：</strong>可選登入（僅網站控制台頁面）；</li>
 <li><strong>第三方圖片 CDN：</strong>桌布圖片載入（僅精靈壁紙）。</li>
 </ul>
 <p>這些服務依照各自的隱私權政策處理資料，其伺服器可能位於你所在國家或地區以外。</p>
@@ -385,8 +397,8 @@ export const legalSharedContent = {
 <p>Disputes arising from this Agreement should first be resolved through good-faith negotiation. If that fails, they will be handled according to applicable mandatory law, the user’s location, the place where the Service is provided, and the requirements of a competent authority. Nothing in this Agreement limits consumer rights you have under local law.</p>
 <p>Contact: deepseals#icloud.com (replace # with @)</p>`,
     legal_pp_title: "Privacy Policy",
-    legal_pp_html: `<p class="legal-meta">Last updated: November 26, 2026</p>
-<p>invisilab (“we”) respects your privacy. This Policy explains what information our website <strong>maxc.cc</strong> and our apps (StarYi Go, NexPaste, Transnap, invsi, Pineapple English, Pixie Wallpaper, Are You OK, and others) handle, why, and what choices you have.</p>
+    legal_pp_html: `<p class="legal-meta">Last updated: December 15, 2026</p>
+<p>invisilab (“we”) respects your privacy. This Policy explains what information our website <strong>maxc.cc</strong> and our apps (StarYi Go, NexPaste, Transnap, NexLaunch, invsi, Pineapple English, Pixie Wallpaper, Are You OK, and others) handle, why, and what choices you have.</p>
 <h2>Our principles</h2>
 <ul>
 <li>Our apps have no ads, include no third-party advertising or analytics SDKs, and we never sell your information.</li>
@@ -433,6 +445,10 @@ export const legalSharedContent = {
 <li>Favorites are stored on your device by default. Pro users can turn on iCloud sync, which stores favorites in your own iCloud.</li>
 <li>To save wallpapers, the app only asks for permission to add to Photos and does not read your library. Shortcuts actions run on your device.</li>
 </ul>
+<p><strong>NexLaunch</strong></p>
+<ul>
+<li>An open-source macOS Launchpad utility that runs entirely on your Mac, makes no network requests, and collects no data.</li>
+</ul>
 <p><strong>Are You OK</strong></p>
 <ul>
 <li>This is the only app that relies on our server. So it can email your contact when you miss a check-in, the app sends the following to our service hosted on Cloudflare: a randomly generated device identifier (not linked to your identity), your emergency contact’s email address, the email subject and message you wrote, your check-in interval, and the time of your last check-in.</li>
@@ -444,7 +460,8 @@ export const legalSharedContent = {
 <p>Apple processes all payments. We learn only your purchase and subscription status through Apple’s StoreKit and never receive your payment details, Apple Account, or name.</p>
 <h2>3. The maxc.cc website</h2>
 <ul>
-<li><strong>Sign-in (optional):</strong> If you sign in with Google on the website, we receive your account identifier, display name, email address, and profile picture through Firebase Authentication to show your signed-in state.</li>
+<li><strong>Hosting and delivery:</strong> The website is hosted and delivered via Cloudflare. As with any website, Cloudflare processes standard HTTP request metadata (such as your IP address) for content delivery and security. Public pages load no third-party analytics, advertising, or font CDN scripts.</li>
+<li><strong>Sign-in (optional):</strong> Google Firebase Authentication is loaded only on the optional dashboard page (/dashboard/). If you choose to sign in with Google, we receive your account identifier, display name, email address, and profile picture to show your signed-in state.</li>
 <li><strong>Local storage:</strong> The website uses your browser’s local storage to remember language, theme, and sign-in state.</li>
 <li><strong>Online tools:</strong> Online tools on the website process files locally in your browser and do not upload them to our servers.</li>
 </ul>
@@ -453,8 +470,9 @@ export const legalSharedContent = {
 <h2>5. Third-party services we use</h2>
 <ul>
 <li><strong>Apple:</strong> App Store purchases, iCloud / CloudKit sync, system translation, Face ID / Touch ID, Screen Time, and other system capabilities (all apps);</li>
-<li><strong>Google Firebase:</strong> sign-in (website only);</li>
-<li><strong>Cloudflare and Resend:</strong> server and email delivery (Are You OK only);</li>
+<li><strong>Cloudflare:</strong> website hosting and CDN delivery (maxc.cc) and check-in backend (Are You OK);</li>
+<li><strong>Resend:</strong> email delivery (Are You OK only);</li>
+<li><strong>Google Firebase:</strong> optional sign-in (website dashboard only);</li>
 <li><strong>Third-party image CDNs:</strong> wallpaper loading (Pixie Wallpaper only).</li>
 </ul>
 <p>These services handle data under their own privacy policies, and their servers may be located outside your country or region.</p>

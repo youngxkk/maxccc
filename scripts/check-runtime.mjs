@@ -21,12 +21,12 @@ for (const [, prefix] of languages) {
     assert.match(app, /<p>[^<]+<\/p>/);
     assert.match(app, /class="tags"/);
   }
-  assert.match(apps[3][1], /staryi-go-home\.png/);
+  assert.match(apps[3][1], /staryi-go-home\.webp/);
   assert.match(apps.at(-1)[1], /github\.com\/youngxkk\/NexLaunch/);
   for (const tool of ['bmi', 'multitools', 'password', 'textconvert', 'units', 'wordcount']) {
     const page = read(prefix + 'tools/' + tool + '/index.html');
     assert.doesNotMatch(page, /<script[^>]+src="https?:|fonts\.googleapis/);
-    assert.match(page, /src="\/tool-shell.js"/);
+    assert.match(page, /src="\/tool-shell\.js(\?v=[a-f0-9]+)?"/);
   }
 }
 assert.doesNotMatch(read('firebase-auth.js'), /firebase-analytics|getAnalytics/);

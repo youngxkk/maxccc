@@ -24,7 +24,7 @@ export function tr(lang: Locale, english: string) {
 
 // Identifiers and machine-read values that must never be translated, in data objects and JSON-LD.
 export const fixedKeys = new Set(['slug', 'product', 'image', 'store', 'href', 'url', 'os', 'category', 'lang', 'path', 'prefix',
-  'inLanguage', 'applicationCategory', 'operatingSystem', 'downloadUrl', 'item', 'sameAs']);
+  'inLanguage', 'applicationCategory', 'operatingSystem', 'downloadUrl', 'item', 'sameAs', 'priceCurrency', 'availability']);
 /** Deep-translate English string leaves, leaving non-text values (URLs, ids, numbers) untouched. */
 export function trDeep<T>(lang: Locale, value: T, key = ''): T {
   if (typeof value === 'string') return (untranslatedKeys.has(key) || fixedKeys.has(key) || key.startsWith('@') ? value : tr(lang, value)) as T;

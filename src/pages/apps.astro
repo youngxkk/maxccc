@@ -8,7 +8,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'i
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   <nav aria-label="面包屑"><a href="/">invisilab</a><span>/ 应用目录</span></nav>
   <h1>为 Mac、iPhone 和 iPad 打造的应用</h1>
-  <p>从效率工具到日常生活，找到适合自己的应用。每个产品页都提供功能介绍和 App Store 下载入口。</p>
+  <p>干净、原生、不追踪你。从效率工具到日常生活，找到适合自己的应用。每个产品页都提供功能介绍和 App Store 下载入口。</p>
   {products.map(([slug, product]) => <section class="product-entry">
     <img src={product.image} alt={`${product.name} 图标`} width="56" height="56" loading="lazy" />
     <h2><a href={`/${slug}/`}>{product.name}</a></h2>
