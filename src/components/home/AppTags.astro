@@ -1,0 +1,37 @@
+---
+import { productSeo } from "../../data/product-seo";
+import type { AppEntry } from "../../data/apps";
+const { app } = Astro.props as { app: AppEntry };
+const systems = app.slug === "nexlaunch" ? "macOS" : productSeo[app.slug as keyof typeof productSeo]?.os;
+const devices = [
+  { os: "iOS", label: "iPhone", path: "M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M11 19h2" },
+  { os: "iPadOS", label: "iPad", path: "M5 2h14q2 0 2 2v16q0 2-2 2H5q-2 0-2-2V4q0-2 2-2ZM10 19h4" },
+  { os: "macOS", label: "Mac", path: "M3 17V5h18v12M1 19h22" },
+];
+---
+<div class="tags">
+  {devices.filter(device => systems?.split(", ").includes(device.os)).map(device => (
+    <span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d={device.path}/></svg>
+      {device.label}
+    </span>
+  ))}
+  {app.openSource && (
+    <span class="source">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+      <b data-i18n="open_source">开源</b>
+    </span>
+  )}
+</div>
+<style>
+  .tags {display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;color:var(--text-secondary)}
+  span {display:inline-flex;align-items:center;gap:4px;padding:3px 6px;font:500 11px/14px -apple-system,sans-serif;border:1px solid var(--nav-border);border-radius:6px}
+  svg {width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .source {color:var(--accent)}
+  b {font-weight:inherit}
+  @media(max-width:760px) {
+    span {font-size:10px;padding:2px 4px;gap:2px}
+    .tags {gap:3px}
+    svg {width:12px;height:12px}
+  }
+</style>

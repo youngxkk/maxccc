@@ -1,0 +1,129 @@
+<canvas width="800" height="800" aria-hidden="true"></canvas>
+<div class="controls" dir="ltr">
+  <output>FIG. 01</output>
+  <button type="button" aria-label="Previous form">←</button>
+  <button type="button" aria-label="Next form">→</button>
+  <button type="button" class="motion" aria-label="Pause animation">Ⅱ</button>
+</div>
+<style>
+  canvas {position:absolute;width:min(67vw,98svh,1200px);right:-4vw;top:51%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+  .controls {position:absolute;right:0;bottom:32px;display:flex;align-items:center;gap:6px}
+  output {font:11px monospace;letter-spacing:.1em;margin-right:12px}
+  button {background:transparent;color:inherit;border:1px solid var(--nav-border);border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer;transition:.3s}
+  button:hover {color:var(--bg-color);background:var(--text-primary)}
+  .motion {font-size:13px}
+  @media(max-width:760px) {
+    canvas {position:static;transform:none;width:min(100vw,56svh);justify-self:center;grid-column:1}
+    .controls {bottom:18px}
+    button {width:38px;height:38px}
+    output {margin-right:3px;font-size:10px}
+  }
+  @media(max-width:360px) {output {position:absolute;bottom:44px;right:0}}
+</style>
+<script>
+  const stage = document.querySelector<HTMLElement>('.opening')!;
+  const canvas = stage.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const [prev,next,toggle] = stage.querySelectorAll('button');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduced.matches;
+  let visible = false, frame = 0, last = 0, time = 0;
+  let form = 0, phase = 0, x = 0, y = 0, tx = 0, ty = 0;
+  const {sin,cos,PI} = Math;
+  const step = 2*PI/3;
+
+  function draw() {
+    ctx.setTransform(canvas.width/800,0,0,canvas.width/800,0,0);
+    ctx.clearRect(0,0,800,800);
+    ctx.translate(400,400);
+    ctx.scale(.86,.86);
+    ctx.rotate(-.64 + .15*sin(time*.7) + x*.32 + phase);
+    const light = document.documentElement.dataset.theme === 'light';
+    const glow = ctx.createRadialGradient(0,0,0,0,0,380);
+    glow.addColorStop(0,light ? '#8276ff55' : '#484aff60');
+    glow.addColorStop(1,'#696bff00');
+    ctx.fillStyle=glow;
+    ctx.fillRect(-400,-400,800,800);
+
+    // Each cross section has a translucent face and a narrow reflective rim.
+    const count=76;
+    for(let i=0;i<=count;i++){
+      const t=i/count, u=2*t-1;
+      const wave=sin(u*2.6+time*.65+phase);
+      const angle=u*(1.12+.47*sin(time*.5+phase)) + y*.34 + .25*wave;
+      const radius=241+32*cos(phase+u*3.8)+12*wave;
+      ctx.save();
+      ctx.translate(42*wave, u*185);
+      ctx.rotate(angle);
+      ctx.scale(1,.36+.16*cos(phase+u*3+time*.46+x));
+      ctx.beginPath();
+      ctx.arc(0,0,radius,0,2*PI);
+      const shine=ctx.createLinearGradient(-radius,0,radius,0);
+      const focus=.48+.26*sin(u*3.6+time*.8+x+phase);
+      shine.addColorStop(0,'#98fbff');
+      shine.addColorStop(.08,'#426aff');
+      shine.addColorStop(focus-.12,'#5630ee');
+      shine.addColorStop(focus,'#f6edff');
+      shine.addColorStop(focus+.09,'#ffae99');
+      shine.addColorStop(.91,'#9066ff');
+      shine.addColorStop(1,'#fceaff');
+      ctx.fillStyle=shine;
+      ctx.globalAlpha=.062;
+      ctx.fill();
+      ctx.globalAlpha=light ? .12 : .18;
+      ctx.fillStyle=light?'#4733bd':'#080c35';
+      ctx.fill();
+      ctx.globalAlpha=.84;
+      ctx.lineWidth=2.2;
+      ctx.strokeStyle=shine;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+  function request(){
+    if(visible && !frame) frame=requestAnimationFrame(render);
+  }
+  function render(now:number){
+    frame=0;
+    const dt=Math.min(.05,(now-last)/1000);
+    last=now;
+    if(playing) time+=dt;
+    const ease=playing?1-Math.exp(-6*dt):1;
+    phase+=(form*step-phase)*ease;
+    x+=(tx-x)*ease;
+    y+=(ty-y)*ease;
+    draw();
+    if(playing) request();
+  }
+  function change(delta:number){
+    form+=delta;
+    stage.querySelector('output')!.textContent='FIG. 0'+(1+(form%3+3)%3);
+    request();
+  }
+  prev.onclick=()=>change(-1);
+  next.onclick=()=>change(1);
+  function setPlaying(value:boolean){
+    playing=value;
+    toggle.textContent=playing?'Ⅱ':'▶';
+    toggle.setAttribute('aria-label',playing?'Pause animation':'Play animation');
+    request();
+  }
+  toggle.onclick=()=>setPlaying(!playing);
+  reduced.onchange=()=>setPlaying(!reduced.matches);
+  setPlaying(playing);
+  stage.onpointermove=e=>{
+    if(!playing || e.pointerType==='touch') return;
+    tx=e.clientX/innerWidth*2-1;
+    ty=e.clientY/innerHeight*2-1;
+  };
+  stage.onpointerleave=()=>{ tx=ty=0 };
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    request();
+  }).observe(canvas);
+  new ResizeObserver(([entry])=>{
+    canvas.width=canvas.height=Math.min(1500,Math.round(entry.contentRect.width*devicePixelRatio));
+    request();
+  }).observe(canvas);
+  new MutationObserver(request).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>

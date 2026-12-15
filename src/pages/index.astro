@@ -1,55 +1,88 @@
 ---
+import { languageFor } from "../i18n/site";
+import AppTags from "../components/home/AppTags.astro";
+import { summary } from "../components/home/summaries";
+import Sculpture from "../components/home/Sculpture.astro";
 import MainFooter from "../components/MainFooter.astro";
 import MainNav from "../components/MainNav.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { sharedDictionary } from "../i18n/dictionaries";
 import { apps } from "../data/apps";
 import { showToolsSection, tools } from "../data/tools";
+
+const locale = languageFor(Astro.url.pathname);
+const visibleApps = apps.filter(app => !app.hidden);
 ---
 
 <BaseLayout
-  title="invisilab - Mac、iPhone 与 iPad 独立应用"
-  description="invisilab 为 Mac、iPhone 和 iPad 打造无广告应用：星弈围棋、NexPaste 剪贴板、Transnap 翻译、invsi 私密空间、精灵壁纸、菠萝英语和 Are You OK。"
+  title="invisilab — 干净、原生、不追踪你"
+  description="在顶尖互联网公司做了十多年体验设计，现在独立开发。为 Mac、iPhone 和 iPad 做干净、原生的 App：永远无广告，不用第三方 SDK，不收集你的信息。"
   canonical="https://maxc.cc/"
   includeHomeStyles={true}
   includeHomeScript={true}
   includeFirebaseAuth={true}
 >
-  <div class="mouse-glow"></div>
-
   <MainNav />
-
-  <div class="container">
-    <header class="hero">
-      <h1 data-i18n="hero_title">做点有意思的。</h1>
-      <p data-i18n="hero_desc">
-        把有意思的想法，做成真正好用的 App。<br />
-        不放广告，不拿体验换收益。
-      </p>
+  <main class="studio">
+    <header class="opening">
+      <div class="intro">
+        {locale.startsWith("zh") ? (
+          <h1>{sharedDictionary[locale].hero_title.slice(0, 2)}<br />{sharedDictionary[locale].hero_title.slice(2)}</h1>
+        ) : <h1 data-i18n="hero_title">Make something cool.</h1>}
+        <p data-i18n="hero_desc">干净、原生、不追踪你。</p>
+      </div>
+      <Sculpture />
+      <a class="explore" href="#apps"><span>↓</span> Apps / {String(visibleApps.length).padStart(2, '0')}</a>
     </header>
 
-    <div id="apps" class="grid">
+    <section id="apps">
+      <h2 class="work-heading">Apps</h2>
+      <div class="works">
       {
-        apps.filter((app) => !app.hidden).map((app) => (
-          <div class="card fade-up-entry">
-            {app.openSource && <span class="open-source-badge" data-i18n="open_source">开源</span>}
-            <a href={app.external ? app.href : `/${app.slug}`} class="card-link-overlay" aria-label={`了解 ${app.name}`} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}></a>
-            <div class="app-icon">
-              <img src={app.image} alt={app.imageAlt} />
-            </div>
-            {
-              app.titleKey ? (
-                <h2 class="card-title" data-i18n={app.titleKey} style="margin:0">{app.name}</h2>
-              ) : (
-                <h2 class="card-title" style="margin:0">{app.name}</h2>
-              )
-            }
-            <div class="card-desc" data-i18n={app.descriptionKey}>{sharedDictionary["zh-CN"][app.descriptionKey as keyof typeof sharedDictionary["zh-CN"]]}</div>
-            <a href={app.href} target="_blank" rel="noopener noreferrer" class="card-btn" data-i18n={app.buttonKey ?? "app_store"}>{app.buttonKey ? sharedDictionary["zh-CN"][app.buttonKey] : "App Store"}</a>
-          </div>
+        visibleApps.map((app, index) => (
+          <article class="work fade-up-entry">
+            <a class="detail" href={app.external ? app.href : `/${app.slug}/`} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined}>
+              <small>{String(index + 1).padStart(2, '0')}</small>
+              <img src={app.image} alt="" width="72" height="72" loading="lazy"/>
+              <div class="identity">
+                <h3 class="app-logos" data-i18n={app.titleKey}>{app.name}</h3>
+                <AppTags app={app} />
+              </div>
+              <p>{summary(locale, app.descriptionKey)}</p>
+            </a>
+            <a href={app.href} target="_blank" rel="noopener noreferrer" class="store"><span data-i18n={app.buttonKey ?? "app_store"}>{app.external ? "GitHub" : "App Store"}</span> ↗</a>
+          </article>
         ))
       }
-    </div>
+      </div>
+    </section>
+
+    <section class="principles fade-up-entry" aria-labelledby="principles-title">
+      <h2 id="principles-title" data-i18n="principles_title">三条做法，写进每一款 App。</h2>
+      <p class="principles-lead" data-i18n="principles_lead">在顶尖互联网公司做了十多年体验设计。现在独立开发，做的全是这样的 App。</p>
+      <ol class="principle-list">
+        <li>
+          <span aria-hidden="true">01</span>
+          <h3 data-i18n="principle_1_title">永远无广告</h3>
+          <p data-i18n="principle_1_body">你打开一个 App，是为了做自己的事。这里不放广告，也不为了多一点收益，把体验做差。</p>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span>
+          <h3 data-i18n="principle_2_title">不用第三方 SDK</h3>
+          <p data-i18n="principle_2_body">能在你的设备上完成的，就留在设备上。不接入广告或统计 SDK。需要同步时，用的是你自己的 iCloud。</p>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span>
+          <h3 data-i18n="principle_3_title">不收集你的信息</h3>
+          <p data-i18n="principle_3_body">没有需要注册的账号。内容留在你的设备上，我们也不出售任何信息。</p>
+        </li>
+      </ol>
+      <p class="principles-foot">
+        <a href="/privacy-policy/" data-i18n="principles_privacy">每款 App 的细节在隐私政策里</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about/" data-i18n="principles_about">这个做法从何而来</a>
+      </p>
+    </section>
 
     {
       showToolsSection && (
@@ -76,7 +109,79 @@ import { showToolsSection, tools } from "../data/tools";
         </>
       )
     }
-  </div>
+  </main>
 
   <MainFooter />
 </BaseLayout>
+
+<style is:global>
+  html:has(.studio) {
+    --bg-color:#08090d;
+    --nav-bg:#08090db8;
+    --text-secondary:#aaaab5;
+    --edge:clamp(22px,6vw,110px);
+    --accent:#b0acff;
+    scroll-padding-top:80px;
+  }
+  html[data-theme=light]:has(.studio) {
+    --bg-color:#f3f3f7;
+    --nav-bg:#f3f3f7bb;
+    --text-secondary:#545361;
+    --accent:#5242c9;
+  }
+  body:has(.studio) .main-nav {height:70px}
+  body:has(.studio) .nav-content,.studio {max-width:1920px;margin:auto;padding-inline:var(--edge)}
+  .studio a {color:inherit;text-decoration:none}
+  .opening {position:relative;min-height:max(660px,100svh);display:flex;align-items:center;isolation:isolate}
+  .intro {width:47%;padding-block:110px;pointer-events:none}
+  .explore,.work small {font:12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+  .intro h1 {font-size:clamp(48px,min(7.3vw,12vh),142px);line-height:1.01;letter-spacing:-.075em;margin:0 0 .34em;overflow-wrap:anywhere;text-wrap:balance}
+  :lang(zh) .intro h1 {max-width:5em;line-height:1.13;letter-spacing:-.065em;font-size:clamp(56px,min(8.4vw,13vh),154px)}
+  .intro p {font-size:clamp(18px,1.6vw,30px);color:var(--text-secondary)}
+  .explore {position:absolute;bottom:32px;display:flex;align-items:center;gap:14px}
+  .explore span {border:1px solid var(--nav-border);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:22px sans-serif;transition:.35s}
+  .explore:hover span {background:var(--accent);color:var(--bg-color);transform:translateY(4px)}
+  .work-heading {font-size:clamp(60px,9vw,158px);letter-spacing:-.08em}
+  .works {border-bottom:1px solid var(--nav-border)}
+  .work {display:flex;align-items:center;border-top:1px solid var(--nav-border);gap:3vw}
+  .detail {flex:1;min-width:0;display:grid;grid-template-columns:3ch 72px minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:3vw;padding:32px 0}
+  .detail img {border-radius:23%;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+  .detail h3 {overflow-wrap:anywhere;font-size:clamp(24px,3vw,56px);letter-spacing:-.05em;transition:.4s}
+  .detail p,.work small {color:var(--text-secondary)}
+  .detail:hover img {transform:rotate(-9deg) scale(1.2)}
+  .detail:hover h3 {color:var(--accent)}
+  .store {font-size:14px;border-radius:40px;border:1px solid var(--nav-border);padding:12px 18px;transition:.3s}
+  .store:hover {background:var(--text-primary);color:var(--bg-color)}
+  .studio .principles {margin:clamp(96px,14vw,240px) auto;max-width:1200px}
+  .studio .principle-list li {background:none;border:none;border-top:1px solid var(--nav-border);border-radius:0;padding:24px 10px}
+  .studio .principle-list span {color:var(--accent)}
+  @keyframes enter {from {opacity:0;transform:translateY(26px);filter:blur(8px)}}
+  @media(prefers-reduced-motion:no-preference) {
+    .intro > * {animation:enter .85s cubic-bezier(.2,.7,.2,1) both}
+    .intro h1 {animation-delay:90ms}
+    .intro p {animation-delay:180ms}
+  }
+  @media(max-width:760px) {
+    .opening {width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:100px 0 72px;min-height:100svh}
+    .intro br {display:none}
+    .intro {width:100%;padding:0}
+    .intro h1,:lang(zh) .intro h1 {font-size:clamp(46px,11.5vw,78px);max-width:none}
+    .explore {font-size:10px}
+    .explore {bottom:18px}
+    .detail {grid-template-columns:48px minmax(0,1fr);padding:22px 0;gap:6px 14px}
+    .detail img {width:48px;height:48px}
+    .work {position:relative}
+    .detail {padding-block:26px;row-gap:14px}
+    .identity h3 {padding-inline-end:86px;font-size:21px}
+    .store {position:absolute;inset-inline-end:0;top:18px}
+    .detail p {grid-column:1/-1}
+    .work small {display:none}
+    .detail p {font-size:13px}
+    .store {font-size:11px;padding:10px;white-space:nowrap}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html:has(.studio) {scroll-behavior:auto}
+    .studio * {transition:none!important;animation:none!important}
+    .studio .fade-up-entry {opacity:1;transform:none}
+  }
+</style>

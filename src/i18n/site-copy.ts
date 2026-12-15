@@ -9,7 +9,7 @@ iPhone 会在后台持续记录剪贴板吗？|iPhone 會在背景持續記錄�
 不会。iPhone 与 iPad 需要通过应用或小组件保存文字、链接和图片；Mac 支持自动记录，也可暂停或排除指定应用。|不會。iPhone 與 iPad 需要透過 App 或小工具儲存文字、連結和圖片；Mac 支援自動記錄，也可暫停或排除指定 App。|No. On iPhone and iPad, save text, links and images through the app or widget. Mac supports automatic recording, which you can pause or disable for selected apps.
 文件会复制进 NexPaste 吗？|檔案會複製進 NexPaste 嗎？|Are files copied into NexPaste?
 Mac 保存的是文件引用，并不是文件备份。请保留原文件；移动或删除原文件后，引用可能无法继续使用。|Mac 儲存的是檔案參照，並不是檔案備份。請保留原始檔案；移動或刪除後，參照可能無法繼續使用。|Mac stores file references, not backup copies. Keep the original files; moving or deleting them may make a saved reference unavailable.
-invisilab - Mac、iPhone 与 iPad 独立应用|invisilab — Mac、iPhone 與 iPad 獨立 App|invisilab — Independent Apps for Mac, iPhone and iPad
+invisilab — 干净、原生、不追踪你|invisilab — 乾淨、原生、不追蹤你|invisilab — Clean, native, and not tracking you
 产品与使用指南|產品與使用指南|Products and guides
 全部应用|全部 App|All apps
 更多应用|更多 App|More apps
@@ -216,7 +216,7 @@ for (const row of visualRows.trim().split('\n')) {
   extraCopy[source] = { 'zh-CN': source, 'zh-TW': traditional, en: english };
 }
 const additional: [string, string, string, string][] = [
-  ['invisilab 为 Mac、iPhone 和 iPad 打造无广告应用：星弈围棋、NexPaste 剪贴板、Transnap 翻译、invsi 私密空间、精灵壁纸、菠萝英语和 Are You OK。', 'invisilab 為 Mac、iPhone 和 iPad 打造無廣告 App：星弈圍棋、NexPaste 剪貼簿、Transnap 翻譯、invsi 私密空間、精靈壁紙、鳳梨英語和 Are You OK。', 'invisilab makes ad-free apps for Mac, iPhone and iPad: StarYi Go, NexPaste clipboard manager, Transnap translator, invsi private vault, Pixie Wallpaper, Pineapple English and Are You OK.', ''],
+  ['在顶尖互联网公司做了十多年体验设计，现在独立开发。为 Mac、iPhone 和 iPad 做干净、原生的 App：永远无广告，不用第三方 SDK，不收集你的信息。', '在頂尖網路公司做了十多年體驗設計，現在獨立開發。為 Mac、iPhone 和 iPad 做乾淨、原生的 App：永遠無廣告，不用第三方 SDK，不收集你的資訊。', 'More than a decade of experience design at leading internet companies, now independent. Clean, native apps for Mac, iPhone and iPad: no ads, no third-party SDKs, and no collecting your information.', ''],
   ['更多应用', '更多 App', 'More apps', ''],
   ['了解 NexLaunch', '了解 NexLaunch', 'About NexLaunch', ''],
   ['NexLaunch 图标', 'NexLaunch 圖示', 'NexLaunch icon', ''],
